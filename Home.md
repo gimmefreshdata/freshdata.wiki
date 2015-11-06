@@ -28,4 +28,4 @@ Mmmmmm.... Fresh Data...
 * add filter "provider platform=you"
 * if desired, add filter "followed queries only"
 * add filter "queried and delivered by FD after date=last time"
-* attach notification/tag/comment to the queried record including url to the query that captured it
+* attach notification/tag/comment to the queried records, including url to the queries that captured them
