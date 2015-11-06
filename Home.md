@@ -24,7 +24,8 @@ Mmmmmm.... Fresh Data...
 * update profile of multipolygon citizen science project
 
 ## Use Case: Service Provider of Observer (eg: iNaturalist)
-* access list of queried records; filter by provider platform=you
+* access list of queried records (whenever you have scheduled this to occur)
+* add filter "provider platform=you"
 * if desired, add filter "followed queries only"
 * add filter "queried and delivered by FD after date=last time"
 * attach notification/tag/comment to the queried record including url to the query that captured it
