@@ -29,3 +29,10 @@ Mmmmmm.... Fresh Data...
 * if desired, add filter "followed queries only"
 * add filter "queried and delivered by FD after date=last time"
 * attach notification/tag/comment to the queried records, including url to the queries that captured them
+
+# Mockups
+Mockups created during worksession on 6 November 2015 at National Museum of Natural History
+## search 
+[[images/freshdata_search.jpg]]
+## email notification
+[[images/freshdata_notification.jpg]]
