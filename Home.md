@@ -31,7 +31,7 @@ Mmmmmm.... Fresh Data...
 * attach notification/tag/comment to the queried records, including url to the queries that captured them
 
 # Mockups
-Mockups created during worksession on 6 November 2015 at National Museum of Natural History
+Mockups created during worksession on 6 November 2015 at National Museum of Natural History that included: Jen Hammock, Yurong He, Michele Weber and Jorrit Poelen.
 ## search 
 [[images/freshdata_search.jpg]]
 ## email notification
