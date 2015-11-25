@@ -44,10 +44,10 @@ var occParquet = sqlContext.read.load("/home/int/data/idigbio/occurrence.parquet
 
 Some naive performance statistics:
 
-| operation | started | ended | duration
-| --- | --- | --- | --- |
-| ```occ.count()``` |  15:23:43 | 15:25:28 | 00:01:15.
-| ```occParquet.count()``` | 15:26:00 | | ~ 2-3s 
-| ```occ.groupBy("dwc:family").count().sort(desc("count")).show(10)``` | 15:29:24 | 15:31:08 | 00:01:44 |
-| ```occParquet.groupBy("dwc:family").count().sort(desc("count")).show(10)``` | 15:31:36 |  | 2-3 seconds |
+| operation |  duration
+| --- | --- |
+| ```occ.count()``` |  00:01:15
+| ```occParquet.count()``` | ~ 2-3s 
+| ```occ.groupBy("dwc:family").count().sort(desc("count")).show(10)``` | 1m44s |
+| ```occParquet.groupBy("dwc:family").count().sort(desc("count")).show(10)``` | 15:31:36 |  | 2-3s|
 
