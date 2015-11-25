@@ -8,7 +8,7 @@ bin/spark-shell --master spark://c18node15:7077 --total-executor-cores 10 --pack
 Read csv as spark dataframe:
 
 ```scala
-val occ = sqlContext.read.format("com.databricks.spark.csv").option("header","true).option("inferSchema","true").load("/home/int/data/idigbio/occurrence.txt")
+val occ = sqlContext.read.format("com.databricks.spark.csv").option("header","true").option("inferSchema","true").load("/home/int/data/idigbio/occurrence.txt")
 ```
 
 Cleanup columns:
