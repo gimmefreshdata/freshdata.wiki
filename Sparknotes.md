@@ -8,7 +8,10 @@ bin/spark-shell --master spark://c18node15:7077 --total-executor-cores 10 --pack
 Read csv as spark dataframe:
 
 ```scala
-val occ = sqlContext.read.format("com.databricks.spark.csv").option("header","true").option("inferSchema","true").load("/home/int/data/idigbio/occurrence.txt")
+val occ = sqlContext.read.format("com.databricks.spark.csv").
+  option("header","true").
+  option("inferSchema","true").
+  load("/home/int/data/idigbio/occurrence.txt")
 ```
 
 Cleanup columns:
@@ -23,5 +26,7 @@ val stringColumns = occ.schema.
 Write as parquet file:
 
 ```scala
-occ.select(stringColumns.head, stringColumns.tail: _*).write.format("parquet").save("/home/int/data/idigbio/occurrence.parquet")
+occ.select(stringColumns.head, stringColumns.tail: _*).
+  write.format("parquet").
+  save("/home/int/data/idigbio/occurrence.parquet")
 ```
