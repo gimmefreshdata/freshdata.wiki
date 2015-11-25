@@ -46,8 +46,8 @@ Some naive performance statistics:
 
 | operation |  duration
 | --- | --- |
-| ```occ.count()``` |  00:01:15
-| ```occParquet.count()``` | ~ 2-3s 
-| ```occ.groupBy("dwc:family").count().sort(desc("count")).show(10)``` | 1m44s |
-| ```occParquet.groupBy("dwc:family").count().sort(desc("count")).show(10)``` | 15:31:36 |  | 2-3s|
+| ```occ.count()``` |  ~75s
+| ```occParquet.count()``` | ~3s 
+| ```occ.groupBy("dwc:family").count().sort(desc("count")).show(10)``` | ~104s |
+| ```occParquet.groupBy("dwc:family").count().sort(desc("count")).show(10)``` |  ~3s|
 
