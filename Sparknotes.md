@@ -14,10 +14,10 @@ val occ = sqlContext.read.format("com.databricks.spark.csv").option("header","tr
 Cleanup columns:
 
 ```scala
-val stringColumns = occ.schema
-  .filter(_.dataType == org.apache.spark.sql.types.StringType)
-  .map(_.name)
-  .filter(!_.matches("(http://symbiota.org/terms/verbatimScientificName)|(dwc: identificationQualifier)"))
+val stringColumns = occ.schema.
+  filter(_.dataType == org.apache.spark.sql.types.StringType).
+  map(_.name).
+  filter(!_.matches("(http://symbiota.org/terms/verbatimScientificName)|(dwc: identificationQualifier)"))
 ```
 
 Write as parquet file:
