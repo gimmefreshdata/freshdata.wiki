@@ -39,7 +39,7 @@ Result is a 3.2G parquet file (with some troublesome columns dropped, but not ma
 
 Read as parquet file:
 ```scala
-var occParquet = sqlContext.read.load("/home/int/data/idigbio/occurrence.parquet")
+val occParquet = sqlContext.read.load("/home/int/data/idigbio/occurrence.parquet")
 ```
 
 Some naive performance statistics:
