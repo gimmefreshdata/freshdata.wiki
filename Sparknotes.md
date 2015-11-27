@@ -1,7 +1,7 @@
 This page contains some notes on using spark to process occurrence data.
 
-
-# Parquet experiments 25 Nov 2015 
+# experiments
+## parquet file-format (25 Nov 2015)
 Using spark 1.5.0 and 15G idigbio occurrence data set on 24 cpu, 124GB idigbio server  using the client session below.
 
 Start spark shell: 
@@ -50,4 +50,39 @@ Some naive performance statistics:
 | ```occParquet.count()``` | ~3s 
 | ```occ.groupBy("dwc:family").count().sort(desc("count")).show(10)``` | ~104s |
 | ```occParquet.groupBy("dwc:family").count().sort(desc("count")).show(10)``` |  ~3s|
+
+## diff-ing records (26 Nov 2015)
+Use spark dataframe api to detect changes in a previously filtered occurrence dataset, then save the difference to a new, date-stamped file.
+
+First simulate the creation of two lists: the initial and the newarrivals
+```scala
+// create random split of data to simulate an update
+val occT = occParquet.randomSplit(Array(0.7,0.3), 1)
+val occOld = occT(1)
+val occNew = occParquet
+val seaOttersOld = occOld.filter(occOld("dwc:genus") === "Enhydra")
+val seaOttersNew = occNew.filter(occNew("dwc:genus") === "Enhydra")
+val newArrivals = (seaOttersNew except seaOttersOld)
+// note that the [created=20151125] is used to create a [created] partition
+seaOttersOld.write.format("parquet").
+  save("/home/int/data/seaotters/created=20151125")
+newArrivals.write.format("parquet").
+  save("/home/int/data/seaotters/created=20151126")
+```
+
+Read the complete occurrence by using partition discovery:
+
+```scala
+val seaOttersAll = sqlContext.read.parquet("/home/int/data/seaotters")
+// filter by partition
+seaOttersAll.filter("created > 20150101").select("id").count()
+// res17: Long = 1449 
+seaOttersAll.filter("created > 20151125").select("id").count()
+// res18: Long = 1025
+```
+
+
+
+
+
 
