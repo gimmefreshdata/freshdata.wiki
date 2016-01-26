@@ -10,3 +10,6 @@ services can be started using commands like ```sudo service marathon restart```,
 in my case, marathon wasn't happy because port 8080 was already used. turns out that creating a file ```http_port``` in ```/etc/marathon/conf``` with value [8082] or any available port, made marathon to bind to the said port. Same strategy can be used to set ```zk``` (zookeeper, a distributed configuration tool/registry) to something like ```zk://apihack-c18.idigbio.org:2181/marathon```
 
 see http://wjb-tech.blogspot.com/2015/03/marathon-mesos-zookeeper-docker-oh-my.html .
+
+### mesos debugging
+Mesos creates a sandbox per task it runs. These sandboxes are created at ```/tmp/mesos/slaves/``` by default. This contains directories and stderr for tasks.
