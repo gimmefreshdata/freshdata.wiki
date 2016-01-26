@@ -2,3 +2,9 @@ Freshdata consists of many parts, many of which have to process a huge amount of
 
 ## Mesos / Marathon / Chronos
 https://open.mesosphere.com/getting-started/install/
+
+mesosphere packages mesos (task distributor), chronos (for batch tasks like periodic maintenance) and marathon (for always on tasks like webserver) into a single package called "mesophere". When running on ubuntu 14.04, installing the packages becomes something like ```sudo apt-get mesosphere``` after adding the mesosphere package repositories.
+
+services can be started using commands like ```sudo service marathon restart```, same for chronos, mesos-master and mesos-slave.
+
+in my case, marathon wasn't happy because port 8080 was already used. turns out that creating a file ```http_port``` in ```/etc/marathon/conf``` with value [8082] or any available port, made marathon to bind to the said port. 
