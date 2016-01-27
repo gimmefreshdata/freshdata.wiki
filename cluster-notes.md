@@ -13,3 +13,19 @@ see http://wjb-tech.blogspot.com/2015/03/marathon-mesos-zookeeper-docker-oh-my.h
 
 ### mesos debugging
 Mesos creates a sandbox per task it runs. These sandboxes are created at ```/tmp/mesos/slaves/``` by default. This contains directories and stderr for tasks.
+
+## spark on mesos
+Spark and Mesos were developed in the same lab (AMPLab at Berkeley) and are now both top-level apache projects. Mesos came first, and Spark started out as an example to show off Mesos ability to distribute tasks across a cluster of machines. In order to submit a spark job to a mesos cluster, a spark mesos cluster dispatcher can be started in marathon. This is a service that accepts spark jobs, and then handles the communication and execution using mesos. Here's some documentation on making this work http://spark.apache.org/docs/latest/running-on-mesos.html .
+
+In our setup we used the following marathon deployment configuration:
+
+```json
+{ "id" : "spark-mesos-cluster-dispatcher",
+  "cmd" : "cd spark-1.6.0-bin-hadoop2.6 && chmod u+x bin/spark-class && bin/spark-class org.apache.spark.deploy.mesos.MesosClusterDispatcher --master mesos://127.0.1.1:5050",
+  "cpus": 1,
+  "mem": 1024.0,
+  "instances": 1,
+  "uris" : ["http://d3kbcqa49mib13.cloudfront.net/spark-1.6.0-bin-hadoop2.6.tgz"]
+}
+```
+
