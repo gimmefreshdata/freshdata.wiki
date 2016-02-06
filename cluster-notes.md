@@ -25,7 +25,18 @@ In our setup we used the following marathon deployment configuration:
   "cpus": 1,
   "mem": 1024.0,
   "instances": 1,
-  "uris" : ["http://d3kbcqa49mib13.cloudfront.net/spark-1.6.0-bin-hadoop2.6.tgz"]
+  "uris" : ["http://d3kbcqa49mib13.cloudfront.net/spark-1.6.0-bin-hadoop2.6.tgz"],
+  "healthChecks":
+[
+  {
+    "protocol": "TCP",
+    "gracePeriodSeconds": 300,
+    "intervalSeconds": 60,
+    "timeoutSeconds": 20,
+    "maxConsecutiveFailures": 3,
+    "port": 7077
+  }
+]
 }
 ```
 
