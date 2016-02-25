@@ -40,3 +40,60 @@ In our setup we used the following marathon deployment configuration:
 }
 ```
 
+## submitting and killing jobs
+
+Here's an example of using spark-submit to schedule a job on a mesos cluster:
+```
+# Submit a spark job against a Mesos-Spark configuration.
+# see http://spark.apache.org/docs/latest/running-on-mesos.html
+#
+# SPARK_HOME: where apache has been installed
+#
+
+
+$SPARK_HOME/bin/spark-submit \
+--master mesos://[mesos spark dispatch host]:7077 \
+--deploy-mode cluster \
+--supervise \
+--executor-memory 40G \
+--driver-memory 6G \
+--total-executor-cores 10 \
+--class DarwinCoreToParquet \
+[some jar] \
+[command line arguments] \
+```
+
+The dispatcher returns something like:
+```json
+16/02/25 09:36:44 INFO RestSubmissionClient: Submitting a request to launch an application in mesos://apihack-c18.idigbio.org:7077.
+16/02/25 09:36:46 INFO RestSubmissionClient: Submission successfully created as driver-20160225123646-0023. Polling submission state...
+16/02/25 09:36:46 INFO RestSubmissionClient: Submitting a request for the status of submission driver-20160225123646-0023 in mesos://apihack-c18.idigbio.org:7077.
+16/02/25 09:36:46 INFO RestSubmissionClient: State of driver driver-20160225123646-0023 is now QUEUED.
+16/02/25 09:36:46 INFO RestSubmissionClient: Server responded with CreateSubmissionResponse:
+{
+  "action" : "CreateSubmissionResponse",
+  "serverSparkVersion" : "1.6.0",
+  "submissionId" : "driver-20160225123646-0023",
+  "success" : true
+}
+```
+
+To kill a job, spark-submit can also be used with something like:
+
+```
+$SPARK_HOME/bin/spark-submit --kill driver-20160225123646-0023 --master mesos://[spark mesos dispatcher]:7077
+```
+
+an output can be observed like:
+
+```
+16/02/25 09:51:38 INFO RestSubmissionClient: Submitting a request to kill submission driver-20160225123646-0023 in mesos://apihack-c18.idigbio.org:7077.
+16/02/25 09:51:40 INFO RestSubmissionClient: Server responded with KillSubmissionResponse:
+{
+  "action" : "KillSubmissionResponse",
+  "message" : "Killing running driver",
+  "serverSparkVersion" : "1.6.0",
+  "submissionId" : "driver-20160225123646-0023",
+  "success" : true
+}
+```
