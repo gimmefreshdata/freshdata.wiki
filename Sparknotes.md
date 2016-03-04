@@ -129,5 +129,42 @@ int@c18node15:~/data/gbif$ du -h occurrence*
 
 From a non-optimized of parquet/apache/mesos, it seems that file size is reduced by about an order of magnitude. A naive count on dataset from csv and parquet file yielded a similar significant reduction in processing time (from about 45min to 2min).
 
+## combining gbif/idigbio parquet into effechecka (4 March 2016)
+
+A first attempt was made to integrate the gbif records along with the idigbio records using a combination of parquet files, spark dataframes/datasets and directory based partitions (for logically merging parquet datafiles).
+
+First dwc2parquet was used to convert idigbio and gbif records to a parquet file format (similar to those described above). Then, the existing checklist builder was altered to make use of spark dataframes/datasets (see [ChecklistBuilder](https://github.com/idigbio-api-hackathon/idigbio-spark/blob/7b8b9dfba889da3b801bdc2a1bdbf8a59109d5c2/src/main/scala/ChecklistGenerator.scala#L160)). After that, a data directory structure was made on the spark "cluster" that looks something like:
+
+```
+.../gbif-idigbio.parquet
+                      /source=gbif
+                        /occurrence.txt.parquet
+                          /part-r-[...].gz.parquet
+                          /...
+                      /source=idigbio
+                        /occurrence.txt.parquet
+                          /part-r-[...].gz.parquet
+                          /...
+
+```
+
+Using this approach, the spark parquet dataframe loader can take ```gbif-idigbio.parquet``` as an entry point to read and effectively merge gbif and idigbio records without have to do any additional work. The column with name ```source``` is now available to including/excluding the data source when necessary.
+
+Early experiments show that, when 16 cpus are available, a trait-based taxonomic-geospatial checklist can be generated from ~450M occurrence records in ~10 min. To further reduce the processing time, more hardware can be added or optimization can be made in partitioning the occurrence data using geospatial or taxonomic tricks (e.g. geohashing or name linking to avoid considering records that are not relevant based on the criteria).
+
+Example checklists include the [Birds and Mammals of Oakland's Lake Merritt](http://www.effechecka.org/#height=120&lat=37.80354511753136&limit=20&lng=-122.25688934326172&taxonSelector=Aves%2CMammalia&traitSelector=&width=94&wktString=ENVELOPE%28-122.27302551269531%2C-122.24075317382812%2C37.819819234520956%2C37.78726741375342%29&zoom=12) that resulted in a top 10 occurrence like:
+
+```{.table aligns="LCR" caption="This is the **caption**" header="yes"} 
+taxon name,taxon path,record count
+"Branta canadensis (Linnaeus, 1758)","Animalia|Chordata|Aves|Anseriformes|Anatidae|Branta|canadensis|Branta canadensis (Linnaeus, 1758)",793
+"Anas platyrhynchos Linnaeus, 1758","Animalia|Chordata|Aves|Anseriformes|Anatidae|Anas|platyrhynchos|Anas platyrhynchos Linnaeus, 1758",789
+"Fulica americana Gmelin, 1789","Animalia|Chordata|Aves|Gruiformes|Rallidae|Fulica|americana|Fulica americana Gmelin, 1789",777
+"Larus delawarensis Ord, 1815","Animalia|Chordata|Aves|Charadriiformes|Laridae|Larus|delawarensis|Larus delawarensis Ord, 1815",731
+"Columba livia Gmelin, 1789","Animalia|Chordata|Aves|Columbiformes|Columbidae|Columba|livia|Columba livia Gmelin, 1789",724
+"Bucephala clangula (Linnaeus, 1758)","Animalia|Chordata|Aves|Anseriformes|Anatidae|Bucephala|clangula|Bucephala clangula (Linnaeus, 1758)",695
+"Nycticorax nycticorax (Linnaeus, 1758)","Animalia|Chordata|Aves|Pelecaniformes|Ardeidae|Nycticorax|nycticorax|Nycticorax nycticorax (Linnaeus, 1758)",690
+"Oxyura jamaicensis (Gmelin, 1789)","Animalia|Chordata|Aves|Anseriformes|Anatidae|Oxyura|jamaicensis|Oxyura jamaicensis (Gmelin, 1789)",681
+"Larus occidentalis Audubon, 1839","Animalia|Chordata|Aves|Charadriiformes|Laridae|Larus|occidentalis|Larus occidentalis Audubon, 1839",673
+```
 
 
