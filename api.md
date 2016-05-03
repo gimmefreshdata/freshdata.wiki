@@ -2,7 +2,7 @@ This page describes the web api used to search for occurrences, subscribe to not
 
 # /occurrences
 
-To search for occurrences
+Retrieve a list of occurrences and associated properties that match specific criteria. 
 
  query param name | required | example 
 --- | --- | ---
