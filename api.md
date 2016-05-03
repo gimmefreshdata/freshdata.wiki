@@ -4,13 +4,13 @@ This page describes the web api used to search for occurrences, subscribe to not
 
 To search for occurrences
 
- query param name | required 
---- | --- 
-taxonSelector | yes 
-wktString | yes 
-addedBefore | no
-addedAfter | no
-limit | no 
+ query param name | required | example 
+--- | --- | ---
+taxonSelector | yes | ```Aves|Insecta```
+wktString | yes | ```POLYGON%20((-72.147216796875%2041.492120839687786%2C%20-72.147216796875%2043.11702412135048%2C%20-69.949951171875%2043.11702412135048%2C%20-69.949951171875%2041.492120839687786%2C%20-72.147216796875%2041.492120839687786))```
+addedBefore | no | ```2016-01-01```
+addedAfter | no | ```2015-01-02```
+limit | yes | 20
 
 Example: 
 
@@ -48,7 +48,7 @@ sample response:
 ```
 # /occurrences.csv
 
-same as /occurrences , only returns streaming csv file instead of json.
+same as ```/occurrences```, only returns streaming csv file instead of json. Query parameters is ```limit``` optional.
 
 Example:
 
