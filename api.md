@@ -1,4 +1,4 @@
-This page describes the web api used to search for occurrences, subscribe to notifications and list all active searches.
+This page describes the Fresh Data web api used to search for occurrences, subscribe to notifications and list all active searches.
 
 # /occurrences
 
