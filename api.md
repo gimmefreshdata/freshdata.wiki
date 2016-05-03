@@ -10,7 +10,7 @@ taxonSelector | yes | ```Aves|Insecta``` | pipe delimited list of latin taxon na
 wktString | yes | ```POLYGON ((-72.1 41.4, -72.1 43.1, -69.9 43.1, -69.9 41.4, -72.1 41.4))``` | geospatial selection criteria expressed by a [well-known text](https://en.wikipedia.org/wiki/Well-known_text) (wkt) shape 
 addedBefore | no | ```2016-01-01``` | defines date _before_ which occurrences were first added to fresh data expressed in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) encoded date time
 addedAfter | no | ```2015-01-02``` | defines date _after_ which occurrences were first added to fresh data expressed in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) encoded date time
-limit | yes | 20 | maximum amount of occurrences to be returned
+limit | yes | ```20``` | maximum amount of occurrences to be returned
 
 Example: 
 
