@@ -143,10 +143,29 @@ sample response:
 }
 ```
 
-Select monitors that include an record with specified occurrence id and source.
+# /monitorsForOccurrence
 
-[/monitors?source=idigbio&id=00001AAC-4351-4EEF-87C6-9B81491EA47F](http://apihack-c18.idigbio.org/monitors?source=idigbio&id=00001AAC-4351-4EEF-87C6-9B81491EA47F)
+Select monitors that include an occurrence record from specified source with specified id.
 
+| query param name | required | comments
+--- | --- | ---
+source | yes | 
+id | yes | 
+
+Example: find monitors that include occurrence id ```00001AAC-4351-4EEF-87C6-9B81491EA47F``` from gbif [/monitorsForOccurrence?source=gbif&id=00001AAC-4351-4EEF-87C6-9B81491EA47F](http://apihack-c18.idigbio.org/monitors?source=gbif&id=00001AAC-4351-4EEF-87C6-9B81491EA47F)
+
+sample response:
+```json
+[{
+  "taxonSelector": "Animalia|Insecta",
+  "wktString": "ENVELOPE(-150,-50,40,10)",
+  "traitSelector": ""
+}, {
+  "taxonSelector": "Animalia|Insecta",
+  "wktString": "POLYGON ((-150 10, -150 40, -50 40, -50 10, -150 10))",
+  "traitSelector": ""
+}]
+```
 
 # /subscribe
 
