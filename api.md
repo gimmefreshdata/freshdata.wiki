@@ -64,6 +64,8 @@ taxon name,taxon path,lat,lng,eventStartDate,occurrenceId,firstAddedDate,source
 
 # /monitoredOccurrences.csv
 
+Returns the list of occurrence ids for specified source that has at least one monitor associated with it.
+
  query param name | required | example | description
 --- | --- | --- | ---
 source | yes | ```gbif``` | provide the name of a source (e.g. gbif, idigbio) for the monitored occurrences.
