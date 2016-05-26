@@ -62,16 +62,46 @@ taxon name,taxon path,lat,lng,eventStartDate,occurrenceId,firstAddedDate,source
 "Xylocopa (Schoenherria) splendidula","Animalia|Arthropoda|Insecta|Hymenoptera|Apidae|Xylocopa|splendidula|Xylocopa (Schoenherria) splendidula",42.8706,-71.9522,1960-06-10T00:00:00.000Z,"0843e6e6-5ef6-4fe9-bceb-3a6656fe7ff5",2015-06-02T00:00:00.000Z,"idigbio"
 ```
 
+# /monitoredOccurrences.csv
+
+ query param name | required | example | description
+--- | --- | --- | ---
+source | yes | ```gbif``` | provide the name of a source (e.g. gbif, idigbio) for the monitored occurrences.
+addedBefore | no | ```2016-01-01``` | defines date _before_ which occurrences were first added to fresh data expressed in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) encoded date time
+addedAfter | no | ```2015-01-02``` | defines date _after_ which occurrences were first added to fresh data expressed in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) encoded date time
+limit | no | ```20``` | maximum amount of occurrences to be returned
+
+Example:
+
+Get 2 occurrences of birds (Aves) or insects (Insecta) in the Boston area: [/monitoredOccurrences.csv?limit=10&source=gbif))](http://apihack-c18.idigbio.org/monitoredOccurrences.csv?limit=10&source=gbif)
+
+sample response:
+
+```csv 
+occurrenceId
+"00001AAC-4351-4EEF-87C6-9B81491EA47F"
+"00004D8F-E879-445C-8A1E-0B860E5F9A45"
+"00007DEB-DEE7-4985-99AC-9407EE3ED554"
+"000088F1-B06A-4FD2-890D-31FDDC9B0072"
+"00009092-4B3A-4B92-9017-8010285A6746"
+"0000B812-46E4-4695-9968-91E9270F644F"
+"0000c5a2-91e0-4cd2-8f57-5db641f7683a"
+"0000ccc9-5c70-4c6c-b411-f48a0b86556f"
+"0000dbf3-bd00-4705-af78-08d88d4db967"
+"00010544-5D28-4A0B-B9E7-82E9DD78CF1E"
+```
+
 # /monitors
 
-Returns list of monitors (aka active searches) that have been made. 
+Returns list of available monitors (aka active searches). 
 
-| query param name | required 
+| query param name | required | comments
 --- | --- | ---
-taxonSelector | no 
-wktString | no
-traitSelector | no 
-limit | no 
+taxonSelector | no | when taxonSelector is provided, wktString must be provided also
+wktString | no |
+traitSelector | no |
+source | no | include only monitors that include occurrence id from this source
+id | no | include only monitors that include this occurrence id from specified source
 
 Example:
 
@@ -98,7 +128,7 @@ example response:
 }]
 ```
 
-Select a single monitor / active searches : [/monitors?taxonSelector=Aves%2CInsecta&wktString=POLYGON%20((-72.147216796875%2041.492120839687786%2C%20-72.147216796875%2043.11702412135048%2C%20-69.949951171875%2043.11702412135048%2C%20-69.949951171875%2041.492120839687786%2C%20-72.147216796875%2041.492120839687786))](http://apihack-c18.idigbio.org/monitors?taxonSelector=Aves%2CInsecta&wktString=POLYGON%20((-72.147216796875%2041.492120839687786%2C%20-72.147216796875%2043.11702412135048%2C%20-69.949951171875%2043.11702412135048%2C%20-69.949951171875%2041.492120839687786%2C%20-72.147216796875%2041.492120839687786)))
+Select a single monitor by search parameters : [/monitors?taxonSelector=Aves%2CInsecta&wktString=POLYGON%20((-72.147216796875%2041.492120839687786%2C%20-72.147216796875%2043.11702412135048%2C%20-69.949951171875%2043.11702412135048%2C%20-69.949951171875%2041.492120839687786%2C%20-72.147216796875%2041.492120839687786))](http://apihack-c18.idigbio.org/monitors?taxonSelector=Aves%2CInsecta&wktString=POLYGON%20((-72.147216796875%2041.492120839687786%2C%20-72.147216796875%2043.11702412135048%2C%20-69.949951171875%2043.11702412135048%2C%20-69.949951171875%2041.492120839687786%2C%20-72.147216796875%2041.492120839687786)))
 
 sample response:
 ```json
@@ -113,7 +143,9 @@ sample response:
 }
 ```
 
-[/monitors](http://apihack-c18.idigbio.org/monitors?limit=2&taxonSelector=Aves%2CInsecta&wktString=POLYGON%20((-72.147216796875%2041.492120839687786%2C%20-72.147216796875%2043.11702412135048%2C%20-69.949951171875%2043.11702412135048%2C%20-69.949951171875%2041.492120839687786%2C%20-72.147216796875%2041.492120839687786)))
+Select monitors that include an record with specified occurrence id and source.
+
+[/monitors?source=idigbio&id=00001AAC-4351-4EEF-87C6-9B81491EA47F](http://apihack-c18.idigbio.org/monitors?source=idigbio&id=00001AAC-4351-4EEF-87C6-9B81491EA47F)
 
 
 # /subscribe
