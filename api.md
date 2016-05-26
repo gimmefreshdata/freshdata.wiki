@@ -152,7 +152,7 @@ Select monitors that include an occurrence record from specified source with spe
 source | yes | 
 id | yes | 
 
-Example: find monitors that include occurrence id ```00001AAC-4351-4EEF-87C6-9B81491EA47F``` from gbif [/monitorsForOccurrence?source=gbif&id=00001AAC-4351-4EEF-87C6-9B81491EA47F](http://apihack-c18.idigbio.org/monitors?source=gbif&id=00001AAC-4351-4EEF-87C6-9B81491EA47F)
+Example: find monitors that include occurrence id ```00001AAC-4351-4EEF-87C6-9B81491EA47F``` from gbif [/monitorsForOccurrence?source=gbif&id=00001AAC-4351-4EEF-87C6-9B81491EA47F](http://apihack-c18.idigbio.org/monitorsForOccurrence?source=gbif&id=00001AAC-4351-4EEF-87C6-9B81491EA47F)
 
 sample response:
 ```json
