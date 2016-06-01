@@ -171,7 +171,7 @@ sample response:
 
 # /subscribe
 
-Subscribe to a specific monitor / search. Once you subscribe, you'll get a confirmation message. Also, you'll be notified whenever new occurrences have been added and there's occurrences associated with the provided selector and first added criteria. Note that while currently only email addresses are supported using the ```mailto:foo@bar``` url syntax, webhooks can be supported to push notification to url-endpoints e.g. ```http://some.host/updateNow```, where the webhook can provide the selectors in the form of query parameters.
+Subscribe to a specific monitor / search. Once you subscribe, you'll get a confirmation message. Also, you'll be notified whenever new occurrences have been added and there's occurrences associated with the provided selector and first added criteria. Note that email addresses are supported using the ```mailto:foo@bar``` url syntax. In addition, webhooks are supported to push notification to url-endpoints e.g. ```http://some.host/updateNow```, where the webhook can provide the selectors in the form of query parameters. For ```mailto:``` urls, a human readable email is sent. When subscribing to search with taxonSelector X, wktString Y and traitSelector X using a webhooks, a http get request is made using the scheme: ```[provided endpoint]?taxonSelector=X&wktString=Y&traitSelector=Z```.
 
 | query param name | required 
 --- | --- | ---
