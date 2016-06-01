@@ -75,7 +75,7 @@ limit | no | ```20``` | maximum amount of occurrences to be returned
 
 Example:
 
-Get 2 occurrences of birds (Aves) or insects (Insecta) in the Boston area: [/monitoredOccurrences.csv?limit=10&source=gbif](http://apihack-c18.idigbio.org/monitoredOccurrences.csv?limit=10&source=gbif)
+Get 2 occurrences of birds (Aves) or insects (Insecta) in the Boston area: [/monitoredOccurrences.csv?limit=2&source=gbif](http://apihack-c18.idigbio.org/monitoredOccurrences.csv?limit=10&source=gbif)
 
 sample response:
 
@@ -83,14 +83,6 @@ sample response:
 occurrenceId
 "00001AAC-4351-4EEF-87C6-9B81491EA47F"
 "00004D8F-E879-445C-8A1E-0B860E5F9A45"
-"00007DEB-DEE7-4985-99AC-9407EE3ED554"
-"000088F1-B06A-4FD2-890D-31FDDC9B0072"
-"00009092-4B3A-4B92-9017-8010285A6746"
-"0000B812-46E4-4695-9968-91E9270F644F"
-"0000c5a2-91e0-4cd2-8f57-5db641f7683a"
-"0000ccc9-5c70-4c6c-b411-f48a0b86556f"
-"0000dbf3-bd00-4705-af78-08d88d4db967"
-"00010544-5D28-4A0B-B9E7-82E9DD78CF1E"
 ```
 
 # /monitors
