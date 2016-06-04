@@ -23,7 +23,8 @@ sample response:
   "selector": {
     "taxonSelector": "Aves,Insecta",
     "wktString": "POLYGON ((-72.147216796875 41.492120839687786, -72.147216796875 43.11702412135048, -69.949951171875 43.11702412135048, -69.949951171875 41.492120839687786, -72.147216796875 41.492120839687786))",
-    "traitSelector": ""
+    "traitSelector": "",
+    "uuid": "4e072f4b-4275-5f8c-983d-5ef7d88e1568"
   },
   "status": "ready",
   "items": [{
