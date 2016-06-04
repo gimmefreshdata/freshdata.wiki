@@ -6,15 +6,16 @@ Retrieve a list of occurrences and associated properties that match specific cri
 
  query param name | required | example | description
 --- | --- | --- | ---
-taxonSelector | yes | ```Aves|Insecta``` | pipe delimited list of latin taxon names of any rank 
-wktString | yes | ```POLYGON ((-72.1 41.4, -72.1 43.1, -69.9 43.1, -69.9 41.4, -72.1 41.4))``` | geospatial selection criteria expressed by a [well-known text](https://en.wikipedia.org/wiki/Well-known_text) (wkt) shape 
+uuid | yes | ```4e072f4b-4275-5f8c-983d-5ef7d88e1568``` | a uuid version type 5 representing the occurrence criteria 
+taxonSelector | yes if uuid is missing | ```Aves|Insecta``` | pipe delimited list of latin taxon names of any rank
+wktString | yes if uuid is missing | ```POLYGON ((-72.1 41.4, -72.1 43.1, -69.9 43.1, -69.9 41.4, -72.1 41.4))``` | geospatial selection criteria expressed by a [well-known text](https://en.wikipedia.org/wiki/Well-known_text) (wkt) shape 
 addedBefore | no | ```2016-01-01``` | defines date _before_ which occurrences were first added to fresh data expressed in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) encoded date time
 addedAfter | no | ```2015-01-02``` | defines date _after_ which occurrences were first added to fresh data expressed in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) encoded date time
 limit | yes | ```20``` | maximum amount of occurrences to be returned
 
 Example: 
 
-Get 2 occurrences of birds (Aves) or insects (Insecta) in the Boston area: [/occurrences?limit=2&taxonSelector=Aves%2CInsecta&wktString=POLYGON%20((-72.147216796875%2041.492120839687786%2C%20-72.147216796875%2043.11702412135048%2C%20-69.949951171875%2043.11702412135048%2C%20-69.949951171875%2041.492120839687786%2C%20-72.147216796875%2041.492120839687786))](http://apihack-c18.idigbio.org/occurrences?limit=2&taxonSelector=Aves%2CInsecta&wktString=POLYGON%20((-72.147216796875%2041.492120839687786%2C%20-72.147216796875%2043.11702412135048%2C%20-69.949951171875%2043.11702412135048%2C%20-69.949951171875%2041.492120839687786%2C%20-72.147216796875%2041.492120839687786)))
+Get 2 occurrences of birds (Aves) or insects (Insecta) in the Boston area: [/occurrences?limit=2&uuid=4e072f4b-4275-5f8c-983d-5ef7d88e1568](http://apihack-c18.idigbio.org/occurrences?limit=2&uuid=4e072f4b-4275-5f8c-983d-5ef7d88e1568)
 
 sample response:
 ```json
@@ -52,7 +53,7 @@ same as ```/occurrences```, only returns streaming csv file instead of json. Que
 
 Example:
 
-Get 2 occurrences of birds (Aves) or insects (Insecta) in the Boston area: [/occurrences.csv?limit=2&taxonSelector=Aves%2CInsecta&wktString=POLYGON%20((-72.147216796875%2041.492120839687786%2C%20-72.147216796875%2043.11702412135048%2C%20-69.949951171875%2043.11702412135048%2C%20-69.949951171875%2041.492120839687786%2C%20-72.147216796875%2041.492120839687786))](http://apihack-c18.idigbio.org/occurrences.csv?limit=2&taxonSelector=Aves%2CInsecta&wktString=POLYGON%20((-72.147216796875%2041.492120839687786%2C%20-72.147216796875%2043.11702412135048%2C%20-69.949951171875%2043.11702412135048%2C%20-69.949951171875%2041.492120839687786%2C%20-72.147216796875%2041.492120839687786)))
+Get 2 occurrences of birds (Aves) or insects (Insecta) in the Boston area: [/occurrences.csv?limit=2&uuid=4e072f4b-4275-5f8c-983d-5ef7d88e1568](http://apihack-c18.idigbio.org/occurrences.csv?limit=2&uuid=4e072f4b-4275-5f8c-983d-5ef7d88e1568)
 
 sample response:
 
@@ -91,6 +92,7 @@ Returns list of available monitors (aka active searches).
 
 | query param name | required | comments
 --- | --- | ---
+uuid | no | id uniquely representing query params e.g. ```4e072f4b-4275-5f8c-983d-5ef7d88e1568```
 taxonSelector | no | when taxonSelector is provided, wktString must be provided also
 wktString | no |
 traitSelector | no |
@@ -122,7 +124,7 @@ example response:
 }]
 ```
 
-Select a single monitor by search parameters : [/monitors?taxonSelector=Aves%2CInsecta&wktString=POLYGON%20((-72.147216796875%2041.492120839687786%2C%20-72.147216796875%2043.11702412135048%2C%20-69.949951171875%2043.11702412135048%2C%20-69.949951171875%2041.492120839687786%2C%20-72.147216796875%2041.492120839687786))](http://apihack-c18.idigbio.org/monitors?taxonSelector=Aves%2CInsecta&wktString=POLYGON%20((-72.147216796875%2041.492120839687786%2C%20-72.147216796875%2043.11702412135048%2C%20-69.949951171875%2043.11702412135048%2C%20-69.949951171875%2041.492120839687786%2C%20-72.147216796875%2041.492120839687786)))
+Select a single monitor by search parameters : [/monitors?uuid=4e072f4b-4275-5f8c-983d-5ef7d88e1568](http://apihack-c18.idigbio.org/monitors?uuid=4e072f4b-4275-5f8c-983d-5ef7d88e1568)
 
 sample response:
 ```json
@@ -159,14 +161,15 @@ Subscribe to a specific monitor / search. Once you subscribe, you'll get a confi
 
 | query param name | required 
 --- | --- | ---
-taxonSelector | yes
-wktString | yes
-traitSelector | no 
+uuid | yes, overrides taxon, wkt and trait selectors
+taxonSelector | yes, only if uuid not present
+wktString | yes, only if uuid not present
+traitSelector | no
 subscriber | yes
 
 Example:
 
-Subscribe the subscriber ```mailto:someEmailAddress``` to receive notifications for birds (Aves) and insects (Insecta) in and around the Boston Area. [/subscribe?taxonSelector=Aves%2CInsecta&wktString=POLYGON%20((-72.147216796875%2041.492120839687786%2C%20-72.147216796875%2043.11702412135048%2C%20-69.949951171875%2043.11702412135048%2C%20-69.949951171875%2041.492120839687786%2C%20-72.147216796875%2041.492120839687786))&subscriber=mailto%3AsomeEmailAddress](http://apihack-c18.idigbio.org/subscribe?taxonSelector=Aves%2CInsecta&wktString=POLYGON%20((-72.147216796875%2041.492120839687786%2C%20-72.147216796875%2043.11702412135048%2C%20-69.949951171875%2043.11702412135048%2C%20-69.949951171875%2041.492120839687786%2C%20-72.147216796875%2041.492120839687786))&subscriber=mailto%3AsomeEmailAddress)
+Subscribe the subscriber ```mailto:someEmailAddress``` to receive notifications for birds (Aves) and insects (Insecta) in and around the Boston Area. [/subscribe?uuid=4e072f4b-4275-5f8c-983d-5ef7d88e1568&subscriber=mailto%3AsomeEmailAddress](http://apihack-c18.idigbio.org/subscribe?uuid=4e072f4b-4275-5f8c-983d-5ef7d88e1568&subscriber=mailto%3AsomeEmailAddress)
 
 sample response:
 ```
@@ -181,3 +184,20 @@ sample response:
 ```
 unsubscribed [mailto:foo@bar]
 ```
+
+# /view
+
+Shows a web page with information related to the selected occurrence search. 
+
+| query param name | required 
+--- | --- | ---
+uuid | yes, overrides taxon, wkt and trait selectors
+taxonSelector | yes, only if uuid not present
+wktString | yes, only if uuid not present
+traitSelector | no
+subscriber | yes
+
+Example:
+
+Displays a webpage for occurrences related to birds (Aves) and insects (Insecta) in and around the Boston Area. [/view?uuid=4e072f4b-4275-5f8c-983d-5ef7d88e1568](http://apihack-c18.idigbio.org/view?uuid=4e072f4b-4275-5f8c-983d-5ef7d88e1568)
+
