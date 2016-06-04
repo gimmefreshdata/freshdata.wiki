@@ -107,20 +107,22 @@ example response:
 ```json
 [{
   "selector": {
-    "taxonSelector": "Sparisoma viride",
-    "wktString": "POLYGON ((-97.998046875 18.618484196835762, -97.998046875 30.650515180832475, -82.3974609375 30.650515180832475, -82.3974609375 18.618484196835762, -97.998046875 18.618484196835762))",
-    "traitSelector": ""
+    "taxonSelector": "Junonia coenia",
+    "wktString": "POLYGON ((-121.8408203870058 33.92899132423595, -121.8408203870058 36.21257814683064, -118.72070319950582 36.21257814683064, -118.72070319950582 33.92899132423595, -121.8408203870058 33.92899132423595))",
+    "traitSelector": "",
+    "uuid": "2fc272bb-6d4a-58bb-b44b-b2448848d0a3"
   },
   "status": "ready",
-  "recordCount": 6
+  "recordCount": 46
 }, {
   "selector": {
-    "taxonSelector": "Insecta",
-    "wktString": "POLYGON ((-77.54287719726562 38.59755381474309, -77.54287719726562 39.1833042481843, -76.55960083007812 39.1833042481843, -76.55960083007812 38.59755381474309, -77.54287719726562 38.59755381474309))",
-    "traitSelector": ""
+    "taxonSelector": "Junonia coenia",
+    "wktString": "POLYGON ((-121.8408203870058 33.92899132423595, -121.8408203870058 36.21257814683064, -119.300537109375 35.9157474194997, -118.72070319950582 33.92899132423595, -121.8408203870058 33.92899132423595))",
+    "traitSelector": "",
+    "uuid": "f17df5e2-4da1-5e9b-8ed5-ba178956233c"
   },
   "status": "ready",
-  "recordCount": 7122
+  "recordCount": 41
 }]
 ```
 
@@ -132,7 +134,8 @@ sample response:
   "selector": {
     "taxonSelector": "Aves|Insecta",
     "wktString": "POLYGON ((-72.147216796875 41.492120839687786, -72.147216796875 43.11702412135048, -69.949951171875 43.11702412135048, -69.949951171875 41.492120839687786, -72.147216796875 41.492120839687786))",
-    "traitSelector": ""
+    "traitSelector": "",
+    "uuid": "4e072f4b-4275-5f8c-983d-5ef7d88e1568"
   },
   "status": "ready",
   "recordCount": 4502246
@@ -147,11 +150,13 @@ sample response:
 [{
   "taxonSelector": "Animalia|Insecta",
   "wktString": "ENVELOPE(-150,-50,40,10)",
-  "traitSelector": ""
+  "traitSelector": "",
+  "uuid": "55e4b0a0-bcd9-566f-99bc-357439011d85"
 }, {
   "taxonSelector": "Animalia|Insecta",
   "wktString": "POLYGON ((-150 10, -150 40, -50 40, -50 10, -150 10))",
-  "traitSelector": ""
+  "traitSelector": "",
+  "uuid": "5ffd7bae-5fe0-5692-b914-bf90e921fa1b"
 }]
 ```
 
