@@ -2,7 +2,7 @@ Mmmmmm.... Fresh Data...
 
 ## Use Case: Researcher
 * arrive at search page (whenever you want)
-* select geographic filter (on map, rectangle)
+* select geographic filter (on map, polygon)
 * select date filter (calendar select, before date and/or after date)
 * select taxon filter (autocomplete dropdown suggestions or write-in, multiple entry permitted)
 * SUBMIT query! (the system saves your query)
