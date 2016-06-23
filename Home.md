@@ -8,9 +8,9 @@ Mmmmmm.... Fresh Data...
 * SUBMIT query! (the system saves your query)
 * see results, from GBIF and iDigBio, tabulated preview of first n records, taxon name, lat, long, source url (?)
 * download csv, all records, all available metadata, one sprawling flat file. (probably including birds)
-* FOLLOW query! (the system flags your query as FOLLOWED)
-* GO PUBLIC! Copy this query url and follow this link to start a new project profile on scistarter with an explanation and your contact info and everything! (or follow this extra fancy custom url scistarter will tell us how to construct to prepopulate their project profile without copying and pasting.) (and/or use this link to do the same on iNat or citsci.org, if they see the scistarter thing and want one too.)
-* UNFOLLOW! (the system removes your FOLLOW flag.)
+* FOLLOW query! (webhook or email address)
+* GO PUBLIC! (Optional) Copy this query url and follow this link to start a new project profile on scistarter with an explanation and your contact info and everything! (or follow this extra fancy custom url scistarter will tell us how to construct to prepopulate their project profile without copying and pasting.) (and/or use this link to do the same on iNat or citsci.org, if they see the scistarter thing and want one too.)
+* UNFOLLOW! (If you don't click on your query link for a set expiry period- default 180 days- the system removes your FOLLOW flag.)
 
 ## Use Case: Service Provider of Researcher (eg: EOL)
 * access list of submitted queries (whenever you have scheduled this to occur)
