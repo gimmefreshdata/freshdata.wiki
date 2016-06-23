@@ -15,7 +15,9 @@ limit | yes | ```20``` | maximum amount of occurrences to be returned
 
 Example: 
 
-Get 2 occurrences of birds (Aves) or insects (Insecta) in the Boston area: [/occurrences?limit=2&uuid=4e072f4b-4275-5f8c-983d-5ef7d88e1568](http://apihack-c18.idigbio.org/occurrences?limit=2&uuid=4e072f4b-4275-5f8c-983d-5ef7d88e1568)
+Get 2 occurrences of birds (Aves) or insects (Insecta) in the Boston area: [/occurrences?limit=2&taxonSelector=Aves,Insecta&traitSelector=&wktString=POLYGON ((-72.147216796875%20041.492120839687786, -72.147216796875 43.11702412135048, -69.949951171875 43.11702412135048, -69.949951171875 41.492120839687786, -72.147216796875 41.492120839687786))](http://apihack-c18.idigbio.org/occurrences?limit=2&taxonSelector=Aves,Insecta&traitSelector=&wktString=POLYGON ((-72.147216796875%20041.492120839687786, -72.147216796875 43.11702412135048, -69.949951171875 43.11702412135048, -69.949951171875 41.492120839687786, -72.147216796875 41.492120839687786)))
+
+or [/occurrences?limit=2&uuid=4e072f4b-4275-5f8c-983d-5ef7d88e1568](http://apihack-c18.idigbio.org/occurrences?limit=2&uuid=4e072f4b-4275-5f8c-983d-5ef7d88e1568)
 
 sample response:
 ```json
