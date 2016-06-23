@@ -129,7 +129,7 @@ example response:
 }]
 ```
 
-Select a single monitor by search parameters : [/monitors?uuid=4e072f4b-4275-5f8c-983d-5ef7d88e1568](http://apihack-c18.idigbio.org/monitors?uuid=4e072f4b-4275-5f8c-983d-5ef7d88e1568)
+Select a single monitor by search parameters or uuid: [/monitors?uuid=4e072f4b-4275-5f8c-983d-5ef7d88e1568](http://apihack-c18.idigbio.org/monitors?uuid=4e072f4b-4275-5f8c-983d-5ef7d88e1568)
 
 sample response:
 ```json
