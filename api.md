@@ -15,9 +15,9 @@ limit | yes | ```20``` | maximum amount of occurrences to be returned
 
 Example: 
 
-Get 2 occurrences of birds (Aves) or insects (Insecta) in the Boston area: [/occurrences?limit=2&taxonSelector=Aves,Insecta&traitSelector=&wktString=POLYGON ((-72.147216796875%20041.492120839687786, -72.147216796875 43.11702412135048, -69.949951171875 43.11702412135048, -69.949951171875 41.492120839687786, -72.147216796875 41.492120839687786))](http://apihack-c18.idigbio.org/occurrences?limit=2&taxonSelector=Aves,Insecta&traitSelector=&wktString=POLYGON ((-72.147216796875%20041.492120839687786, -72.147216796875 43.11702412135048, -69.949951171875 43.11702412135048, -69.949951171875 41.492120839687786, -72.147216796875 41.492120839687786)))
+Get 2 occurrences of birds (Aves) or insects (Insecta) in the Boston area: [/occurrences?limit=2&taxonSelector=Aves,Insecta&traitSelector=&wktString=POLYGON ((-72.147216796875%20041.492120839687786, -72.147216796875 43.11702412135048, -69.949951171875 43.11702412135048, -69.949951171875 41.492120839687786, -72.147216796875 41.492120839687786))](http://api.effechecka.org/occurrences?limit=2&taxonSelector=Aves,Insecta&traitSelector=&wktString=POLYGON ((-72.147216796875%20041.492120839687786, -72.147216796875 43.11702412135048, -69.949951171875 43.11702412135048, -69.949951171875 41.492120839687786, -72.147216796875 41.492120839687786)))
 
-or [/occurrences?limit=2&uuid=4e072f4b-4275-5f8c-983d-5ef7d88e1568](http://apihack-c18.idigbio.org/occurrences?limit=2&uuid=4e072f4b-4275-5f8c-983d-5ef7d88e1568)
+or [/occurrences?limit=2&uuid=4e072f4b-4275-5f8c-983d-5ef7d88e1568](http://api.effechecka.org/occurrences?limit=2&uuid=4e072f4b-4275-5f8c-983d-5ef7d88e1568)
 
 sample response:
 ```json
@@ -56,7 +56,7 @@ same as ```/occurrences```, only returns streaming csv file instead of json. Que
 
 Example:
 
-Get 2 occurrences of birds (Aves) or insects (Insecta) in the Boston area: [/occurrences.csv?limit=2&uuid=4e072f4b-4275-5f8c-983d-5ef7d88e1568](http://apihack-c18.idigbio.org/occurrences.csv?limit=2&uuid=4e072f4b-4275-5f8c-983d-5ef7d88e1568)
+Get 2 occurrences of birds (Aves) or insects (Insecta) in the Boston area: [/occurrences.csv?limit=2&uuid=4e072f4b-4275-5f8c-983d-5ef7d88e1568](http://api.effechecka.org/occurrences.csv?limit=2&uuid=4e072f4b-4275-5f8c-983d-5ef7d88e1568)
 
 sample response:
 
@@ -79,7 +79,7 @@ limit | no | ```20``` | maximum amount of occurrences to be returned
 
 Example:
 
-Get 2 occurrences of birds (Aves) or insects (Insecta) in the Boston area: [/monitoredOccurrences.csv?limit=2&source=gbif](http://apihack-c18.idigbio.org/monitoredOccurrences.csv?limit=2&source=gbif)
+Get 2 occurrences of birds (Aves) or insects (Insecta) in the Boston area: [/monitoredOccurrences.csv?limit=2&source=gbif](http://api.effechecka.org/monitoredOccurrences.csv?limit=2&source=gbif)
 
 sample response:
 
@@ -104,7 +104,7 @@ id | no | include only monitors that include this occurrence id from specified s
 
 Example:
 
-List all monitors / active searches: [/monitors](http://apihack-c18.idigbio.org/monitors)
+List all monitors / active searches: [/monitors](http://api.effechecka.org/monitors)
 
 example response:
 ```json
@@ -129,7 +129,7 @@ example response:
 }]
 ```
 
-Select a single monitor by search parameters or uuid: [/monitors?uuid=4e072f4b-4275-5f8c-983d-5ef7d88e1568](http://apihack-c18.idigbio.org/monitors?uuid=4e072f4b-4275-5f8c-983d-5ef7d88e1568)
+Select a single monitor by search parameters or uuid: [/monitors?uuid=4e072f4b-4275-5f8c-983d-5ef7d88e1568](http://api.effechecka.org/monitors?uuid=4e072f4b-4275-5f8c-983d-5ef7d88e1568)
 
 sample response:
 ```json
@@ -146,7 +146,7 @@ sample response:
 ```
 
 
-Example: find monitors that include occurrence id ```00001AAC-4351-4EEF-87C6-9B81491EA47F``` from gbif [/monitors?source=gbif&id=00001AAC-4351-4EEF-87C6-9B81491EA47F](http://apihack-c18.idigbio.org/monitors?source=gbif&id=00001AAC-4351-4EEF-87C6-9B81491EA47F)
+Example: find monitors that include occurrence id ```00001AAC-4351-4EEF-87C6-9B81491EA47F``` from gbif [/monitors?source=gbif&id=00001AAC-4351-4EEF-87C6-9B81491EA47F](http://api.effechecka.org/monitors?source=gbif&id=00001AAC-4351-4EEF-87C6-9B81491EA47F)
 
 sample response:
 ```json
@@ -177,7 +177,7 @@ subscriber | yes
 
 Example:
 
-Subscribe the subscriber ```mailto:someEmailAddress``` to receive notifications for birds (Aves) and insects (Insecta) in and around the Boston Area. [/subscribe?uuid=4e072f4b-4275-5f8c-983d-5ef7d88e1568&subscriber=mailto%3AsomeEmailAddress](http://apihack-c18.idigbio.org/subscribe?uuid=4e072f4b-4275-5f8c-983d-5ef7d88e1568&subscriber=mailto%3AsomeEmailAddress)
+Subscribe the subscriber ```mailto:someEmailAddress``` to receive notifications for birds (Aves) and insects (Insecta) in and around the Boston Area. [/subscribe?uuid=4e072f4b-4275-5f8c-983d-5ef7d88e1568&subscriber=mailto%3AsomeEmailAddress](http://api.effechecka.org/subscribe?uuid=4e072f4b-4275-5f8c-983d-5ef7d88e1568&subscriber=mailto%3AsomeEmailAddress)
 
 sample response:
 ```
@@ -207,5 +207,5 @@ subscriber | yes
 
 Example:
 
-Displays a webpage for occurrences related to birds (Aves) and insects (Insecta) in and around the Boston Area. [/view?uuid=4e072f4b-4275-5f8c-983d-5ef7d88e1568](http://apihack-c18.idigbio.org/view?uuid=4e072f4b-4275-5f8c-983d-5ef7d88e1568)
+Displays a webpage for occurrences related to birds (Aves) and insects (Insecta) in and around the Boston Area. [/view?uuid=4e072f4b-4275-5f8c-983d-5ef7d88e1568](http://api.effechecka.org/view?uuid=4e072f4b-4275-5f8c-983d-5ef7d88e1568)
 
