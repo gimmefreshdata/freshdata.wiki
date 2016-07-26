@@ -9,6 +9,7 @@ Retrieve a list of occurrences and associated properties that match specific cri
 uuid | yes | ```4e072f4b-4275-5f8c-983d-5ef7d88e1568``` | a uuid version type 5 representing the occurrence criteria 
 taxonSelector | yes if uuid is missing | ```Aves|Insecta``` | pipe delimited list of latin taxon names of any rank
 wktString | yes if uuid is missing | ```POLYGON ((-72.1 41.4, -72.1 43.1, -69.9 43.1, -69.9 41.4, -72.1 41.4))``` | geospatial selection criteria expressed by a [well-known text](https://en.wikipedia.org/wiki/Well-known_text) (wkt) shape 
+traitSelector | no | ```source == idigbio string|eventDate < 2015 datetime``` or ```eventDate| enables various selection criteria such as eventDate and source with syntax ```[trait name] [operator] [value] [value type]```. Multiple criteria can be provided separated by ```|``` (aka "pipe"). 
 addedBefore | no | ```2016-01-01``` | defines date _before_ which occurrences were first added to fresh data expressed in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) encoded date time
 addedAfter | no | ```2015-01-02``` | defines date _after_ which occurrences were first added to fresh data expressed in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) encoded date time
 limit | yes | ```20``` | maximum amount of occurrences to be returned
