@@ -147,7 +147,7 @@ sample response:
 ```
 
 
-Example: find monitors that include occurrence id ```00001AAC-4351-4EEF-87C6-9B81491EA47F``` from gbif [/monitors?source=gbif&id=00001AAC-4351-4EEF-87C6-9B81491EA47F](http://api.effechecka.org/monitors?source=gbif&id=00001AAC-4351-4EEF-87C6-9B81491EA47F)
+Example: find monitors that include occurrence id ```http://www.inaturalist.org/observations/142322``` from inaturalist [/monitors?source=inaturalist&id=http://www.inaturalist.org/observations/142322](http://api.effechecka.org/monitors?source=inaturalist&id=http://www.inaturalist.org/observations/142322)
 
 sample response:
 ```json
