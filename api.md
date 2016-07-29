@@ -86,8 +86,8 @@ sample response:
 
 ```csv 
 occurrenceId
-"00001AAC-4351-4EEF-87C6-9B81491EA47F"
-"00004D8F-E879-445C-8A1E-0B860E5F9A45"
+"0001ba39-4ba4-4053-8ea5-1184ec7901c3"
+"0015eb87-59b4-4923-9de0-72dea27e0966"
 ```
 
 # /monitors
