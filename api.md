@@ -24,32 +24,31 @@ sample response:
 ```json
 {
   "selector": {
-    "taxonSelector": "Aves,Insecta",
-    "wktString": "POLYGON ((-72.147216796875 41.492120839687786, -72.147216796875 43.11702412135048, -69.949951171875 43.11702412135048, -69.949951171875 41.492120839687786, -72.147216796875 41.492120839687786))",
-    "traitSelector": "",
-    "uuid": "4e072f4b-4275-5f8c-983d-5ef7d88e1568"
+    "taxonSelector": "Elasmobranchii",
+    "wktString": "POLYGON((-98.98681640625 21.207458730482653, -98.98681640625 30.41078179084589, -81.71630859375 30.41078179084589, -81.71630859375 21.207458730482653, -98.98681640625 21.207458730482653))",
+    "traitSelector": ""
   },
   "status": "ready",
   "items": [{
     "source": "idigbio",
-    "lng": -71.3703,
+    "lng": -84.73166666,
     "added": 1433203200000,
-    "id": "001099ba-1ab2-4998-82bf-63e428b1f7e8",
-    "taxon": "Animalia|Arthropoda|Insecta|Hemiptera|Corixidae|Sigara|signata|Sigara signata",
-    "end": -1679961600000,
-    "start": -1679961600000,
-    "lat": 42.2389
+    "id": "0073C6D0-B71A-4343-B1FC-3CF969D48B29",
+    "taxon": "||Elasmobranchii|Squaliformes|Squalidae|Squalus|asper|Squalidae Squalus asper",
+    "end": 521769600000,
+    "start": 521769600000,
+    "lat": 26.285
   }, {
     "source": "idigbio",
-    "lng": -71.9522,
+    "lng": -82.54861111,
     "added": 1433203200000,
-    "id": "0843e6e6-5ef6-4fe9-bceb-3a6656fe7ff5",
-    "taxon": "Animalia|Arthropoda|Insecta|Hymenoptera|Apidae|Xylocopa|splendidula|Xylocopa (Schoenherria) splendidula",
-    "end": -301708800000,
-    "start": -301708800000,
-    "lat": 42.8706
-  }
-]
+    "id": "00EFDCF1-F007-492F-97A7-433817130C69",
+    "taxon": "||Elasmobranchii|Carchariniformes|Carcharhinidae|Carcharhinus|perezi|Carcharhinidae Carcharhinus perezi",
+    "end": 793929600000,
+    "start": 793929600000,
+    "lat": 24.4141666667
+  }]
+}
 ```
 # /occurrences.csv
 
