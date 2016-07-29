@@ -152,15 +152,20 @@ Example: find monitors that include occurrence id ```http://www.inaturalist.org/
 sample response:
 ```json
 [{
-  "taxonSelector": "Animalia|Insecta",
-  "wktString": "ENVELOPE(-150,-50,40,10)",
+  "taxonSelector": "Aves|Insecta",
+  "wktString": "POLYGON ((-72.147216796875 41.492120839687786, -72.147216796875 43.11702412135048, -69.949951171875 43.11702412135048, -69.949951171875 41.492120839687786, -72.147216796875 41.492120839687786))",
   "traitSelector": "",
-  "uuid": "55e4b0a0-bcd9-566f-99bc-357439011d85"
+  "uuid": "fde214ae-b44c-53df-8838-14d55bba8d4a"
 }, {
-  "taxonSelector": "Animalia|Insecta",
-  "wktString": "POLYGON ((-150 10, -150 40, -50 40, -50 10, -150 10))",
-  "traitSelector": "",
-  "uuid": "5ffd7bae-5fe0-5692-b914-bf90e921fa1b"
+  "taxonSelector": "Insecta|Anas",
+  "wktString": "POLYGON ((-71.89453125 42.431565872579185, -72.147216796875 43.11702412135048, -70.68603515625 42.76314586689494, -71.136474609375 41.86137915587359, -71.89453125 42.431565872579185))",
+  "traitSelector": "source == inaturalist string",
+  "uuid": "7a7a8ce9-fdc9-56bd-94b0-bb7b82c742ef"
+}, {
+  "taxonSelector": "Insecta|Anas",
+  "wktString": "POLYGON ((-71.89453125 42.431565872579185, -72.147216796875 43.11702412135048, -70.68603515625 42.76314586689494, -71.136474609375 41.86137915587359, -71.89453125 42.431565872579185))",
+  "traitSelector": "source == inaturalist string|eventDate < 2013-01-01 datetime|eventDate > 2005-01-01 datetime",
+  "uuid": "a4073aba-391d-50c7-87bd-998b6f5b6f33"
 }]
 ```
 
