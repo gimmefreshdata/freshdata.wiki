@@ -130,7 +130,7 @@ example response:
 }]
 ```
 
-Select a single monitor by search parameters or uuid: [/monitors?uuid=4e072f4b-4275-5f8c-983d-5ef7d88e1568](http://api.effechecka.org/monitors?uuid=4e072f4b-4275-5f8c-983d-5ef7d88e1568)
+Select a single monitor by search parameters or uuid: [/monitors?uuid=93ac6418-e1a7-5697-a117-fd8ef9453826](http://api.effechecka.org/monitors?uuid=93ac6418-e1a7-5697-a117-fd8ef9453826)
 
 sample response:
 ```json
