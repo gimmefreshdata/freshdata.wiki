@@ -57,14 +57,14 @@ same as ```/occurrences```, only returns streaming csv file instead of json. Que
 
 Example:
 
-Get 2 occurrences of birds (Aves) or insects (Insecta) in the Boston area: [/occurrences.csv?limit=2&uuid=4e072f4b-4275-5f8c-983d-5ef7d88e1568](http://api.effechecka.org/occurrences.csv?limit=2&uuid=4e072f4b-4275-5f8c-983d-5ef7d88e1568)
+Get 2 occurrences of sharks and rays (Elasmobranchii) in the Gulf of Mexico: [/occurrences.csv?limit=2&uuid=93ac6418-e1a7-5697-a117-fd8ef9453826](http://api.effechecka.org/occurrences.csv?limit=2&uuid=93ac6418-e1a7-5697-a117-fd8ef9453826)
 
 sample response:
 
 ```csv 
-taxon name,taxon path,lat,lng,eventStartDate,occurrenceId,firstAddedDate,source
-"Sigara signata","Animalia|Arthropoda|Insecta|Hemiptera|Corixidae|Sigara|signata|Sigara signata",42.2389,-71.3703,1916-10-07T00:00:00.000Z,"001099ba-1ab2-4998-82bf-63e428b1f7e8",2015-06-02T00:00:00.000Z,"idigbio"
-"Xylocopa (Schoenherria) splendidula","Animalia|Arthropoda|Insecta|Hymenoptera|Apidae|Xylocopa|splendidula|Xylocopa (Schoenherria) splendidula",42.8706,-71.9522,1960-06-10T00:00:00.000Z,"0843e6e6-5ef6-4fe9-bceb-3a6656fe7ff5",2015-06-02T00:00:00.000Z,"idigbio"
+taxon name	taxon path	lat	lng	eventStartDate	occurrenceId	firstAddedDate	source
+Squalidae Squalus asper	||Elasmobranchii|Squaliformes|Squalidae|Squalus|asper|Squalidae Squalus asper	26.285	-84.73166666	1986-07-15T00:00:00.000Z	0073C6D0-B71A-4343-B1FC-3CF969D48B29	2015-06-02T00:00:00.000Z	idigbio
+Carcharhinidae Carcharhinus perezi	||Elasmobranchii|Carchariniformes|Carcharhinidae|Carcharhinus|perezi|Carcharhinidae Carcharhinus perezi	24.41416667	-82.54861111	1995-02-28T00:00:00.000Z	00EFDCF1-F007-492F-97A7-433817130C69	2015-06-02T00:00:00.000Z	idigbio
 ```
 
 # /monitoredOccurrences.csv
