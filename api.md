@@ -50,23 +50,23 @@ sample response:
   }]
 }
 ```
-# /occurrences.csv
+# /occurrences.tsv
 
-same as ```/occurrences```, only returns streaming csv file instead of json. Query parameters is ```limit``` optional.
+same as ```/occurrences```, only returns streaming tsv file instead of json. Query parameters is ```limit``` optional.
 
 Example:
 
-Get 2 occurrences of sharks and rays (Elasmobranchii) in the Gulf of Mexico: [/occurrences.csv?limit=2&uuid=93ac6418-e1a7-5697-a117-fd8ef9453826](http://api.effechecka.org/occurrences.csv?limit=2&uuid=93ac6418-e1a7-5697-a117-fd8ef9453826)
+Get 2 occurrences of sharks and rays (Elasmobranchii) in the Gulf of Mexico: [/occurrences.tsv?limit=2&uuid=93ac6418-e1a7-5697-a117-fd8ef9453826](http://api.effechecka.org/occurrences.tsv?limit=2&uuid=93ac6418-e1a7-5697-a117-fd8ef9453826)
 
 sample response:
 
-```csv 
+```tsv 
 taxon name	taxon path	lat	lng	eventStartDate	occurrenceId	firstAddedDate	source
 Squalidae Squalus asper	||Elasmobranchii|Squaliformes|Squalidae|Squalus|asper|Squalidae Squalus asper	26.285	-84.73166666	1986-07-15T00:00:00.000Z	0073C6D0-B71A-4343-B1FC-3CF969D48B29	2015-06-02T00:00:00.000Z	idigbio
 Carcharhinidae Carcharhinus perezi	||Elasmobranchii|Carchariniformes|Carcharhinidae|Carcharhinus|perezi|Carcharhinidae Carcharhinus perezi	24.41416667	-82.54861111	1995-02-28T00:00:00.000Z	00EFDCF1-F007-492F-97A7-433817130C69	2015-06-02T00:00:00.000Z	idigbio
 ```
 
-# /monitoredOccurrences.csv
+# /monitoredOccurrences.tsv
 
 Returns the list of occurrence ids for specified source that has at least one monitor associated with it.
 
@@ -79,11 +79,11 @@ limit | no | ```20``` | maximum amount of occurrences to be returned
 
 Example:
 
-Get 2 occurrences of birds (Aves) or insects (Insecta) in the Boston area: [/monitoredOccurrences.csv?limit=2&source=gbif](http://api.effechecka.org/monitoredOccurrences.csv?limit=2&source=gbif)
+Get 2 occurrences of birds (Aves) or insects (Insecta) in the Boston area: [/monitoredOccurrences.tsv?limit=2&source=gbif](http://api.effechecka.org/monitoredOccurrences.tsv?limit=2&source=gbif)
 
 sample response:
 
-```csv 
+```tsv 
 occurrenceId
 "0001ba39-4ba4-4053-8ea5-1184ec7901c3"
 "0015eb87-59b4-4923-9de0-72dea27e0966"
