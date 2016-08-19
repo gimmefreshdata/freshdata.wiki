@@ -1,5 +1,13 @@
 Mmmmmm.... Fresh Data...
 
+# Why? What? How?
+Users subscribe to FreshData monitors using http://gimmefreshdata.github.io . Whenever new occurrence data is available for a monitor, subscribers are notified. At time of writing two notification mechanism are supported: email and [webhook](https://en.wikipedia.org/wiki/Webhook).
+
+Data providers can register data archives with FreshData using http://archive.effechecka.org. Some data archives are imported once, while others are updated periodically. Whenever data is added, FreshData monitors are updated and subscribers are notified.
+
+Technologies used include, but are not limited to, [Apache Spark](http://spark.apache.org) (number crunching), [Jenkins](http://jenkins-ci.org) (job management), [Cassandra](http://cassandra.apache.org) (monitor cache) and [Kafka](http://kafka.apache.org) (notifications and progress information). 
+
+# Use Cases
 ## Use Case: Researcher
 * arrive at search page (whenever you want)
 * select geographic filter (on map, polygon)
