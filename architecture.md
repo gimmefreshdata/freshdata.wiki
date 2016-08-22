@@ -21,7 +21,7 @@ A freshdata user specifies search criteria and subscribes to a monitor.  On subs
 A data manager/provider adds a new data archive by creating a job at [archive](http://archive.effechecka.org) using a Jenkins pipeline cloned and customized from https://github.com/gimmefreshdata/source-neon . After the new archive has been successfully converted to parquet and linked to the freshdata archive library, the subscriber monitors are updated by http://archive.effechecka.org/job/update%20monitors/ . Subscribers are notified daily of new changes to their (fresh) data monitors by http://archive.effechecka.org/job/notify%20subscribers/ .
 
 ### var 2 - refresh archive
-A [Jenkins pipeline](http://archive.effechecka.org/jobs/inaturalist) at http://archive.effechecka.org is configured to periodically download a data archive. After download, the Jenkins pipeline compares the previous version of the archive with the new archive. If a change is detected, the monitors are updated by running a spark job.
+A [Jenkins pipeline](http://archive.effechecka.org/job/inaturalist) at http://archive.effechecka.org is configured to periodically download a data archive. After download, the Jenkins pipeline compares the previous version of the archive with the new archive. If a change is detected, the monitors are updated by running a spark job.
 
 ## notify
 Subscribers are notified daily of new changes to their (fresh) data monitors by running http://archive.effechecka.org/job/notify%20subscribers/ . This jenkins pipeline call the api to send notifications (e.g. email, webhook) to subscribers if new data has been added after specified date.
