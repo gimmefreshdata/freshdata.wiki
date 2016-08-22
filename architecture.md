@@ -8,7 +8,7 @@ Fresh Data uses the following components:
 1. https://github.com/jhpoelen/effechecka uses [Akka](http://akka.io) to run the [[api]] as a service and notify subscribers of new data.
 1. the spark job at https://github.com/guoda-bio/idigbio-spark uses [Apache Spark](http://spark.apache.org) and [Kafka](http://kafka.apache.org) to crunch the data archives and populate monitors with relevant occurrence data and publish notification. 
 1. Both the [[api]] and the [spark job](https://github.com/guodo-bio/idigbio-spark) use http://cassandra.apache.org to persist monitors and searches, cache monitor results and store subscriber information.
-1. [Mesos](http://mesos.apache.org) + [Marathon](https://github.com/mesosphere/marathon) to run [[api]], [cassandra](http://cassandra.apache.org), [apache spark](http://spark.apache.org), [kafka](http://kafka.apache.org)
+1. [Mesos](http://mesos.apache.org) + [Marathon](https://github.com/mesosphere/marathon) to run [[api]], [Cassandra](http://cassandra.apache.org), [Apache Spark](http://spark.apache.org), [Kafka](http://kafka.apache.org)
 
 # dynamics
 Roughly three workflows are supported: subscribe, add archive and notify.
@@ -21,7 +21,11 @@ A freshdata user specifies search criteria and subscribes to a monitor.  On subs
 A data manager/provider adds a new data archive by creating a job at [archive](http://archive.effechecka.org) using a Jenkins pipeline cloned and customized from https://github.com/gimmefreshdata/source-neon . After the new archive has been successfully converted to parquet and linked to the freshdata archive library, the subscriber monitors are updated by http://archive.effechecka.org/job/update%20monitors/ . Subscribers are notified daily of new changes to their (fresh) data monitors by http://archive.effechecka.org/job/notify%20subscribers/ .
 
 ### var 2 - refresh archive
-A Jenkins pipeline at http://archive.effechecka.org periodically downloads a data archive. After download, the Jenkins pipeline compares the previous version of the archive with the new archive. If a change is detected, the monitors are updated. 
+A [Jenkins pipeline](http://archive.effechecka.org/jobs/inaturalist) at http://archive.effechecka.org is configured to periodically download a data archive. After download, the Jenkins pipeline compares the previous version of the archive with the new archive. If a change is detected, the monitors are updated by running a spark job.
 
 ## notify
-Subscribers are notified daily of new changes to their (fresh) data monitors by running http://archive.effechecka.org/job/notify%20subscribers/ . This jenkins pipeline call the api to send notifications to subscribers if new data has been added after specified date.
+Subscribers are notified daily of new changes to their (fresh) data monitors by running http://archive.effechecka.org/job/notify%20subscribers/ . This jenkins pipeline call the api to send notifications (e.g. email, webhook) to subscribers if new data has been added after specified date.
+
+# deployment
+
+At time of writing (Aug 2016), the components are deployed on a single node cluster containing a 32 Core Ubuntu server with 128 GB memory and ~1.5 TB disk space. 
