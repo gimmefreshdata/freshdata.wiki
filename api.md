@@ -182,7 +182,7 @@ subscriber | yes
 
 Example:
 
-Subscribe the subscriber ```mailto:someEmailAddress``` to receive notifications for birds (Aves) and insects (Insecta) in and around the Boston Area. [/subscribe?uuid=4e072f4b-4275-5f8c-983d-5ef7d88e1568&subscriber=mailto%3AsomeEmailAddress](http://api.effechecka.org/subscribe?uuid=4e072f4b-4275-5f8c-983d-5ef7d88e1568&subscriber=mailto%3AsomeEmailAddress)
+Subscribe the subscriber ```mailto:someEmailAddress``` to receive notifications for birds (Aves) and insects (Insecta) in and around the Boston Area. [/subscribe?uuid=fde214ae-b44c-53df-8838-14d55bba8d4a&subscriber=mailto%3AsomeEmailAddress](http://api.effechecka.org/subscribe?uuid=fde214ae-b44c-53df-8838-14d55bba8d4a&subscriber=mailto%3AsomeEmailAddress)
 
 sample response:
 ```
@@ -212,5 +212,5 @@ subscriber | yes
 
 Example:
 
-Displays a webpage for occurrences related to birds (Aves) and insects (Insecta) in and around the Boston Area. [/view?uuid=4e072f4b-4275-5f8c-983d-5ef7d88e1568](http://api.effechecka.org/view?uuid=4e072f4b-4275-5f8c-983d-5ef7d88e1568)
+Displays a webpage for occurrences related to birds (Aves) and insects (Insecta) in and around the Boston Area. [/view?uuid=4e072f4b-4275-5f8c-983d-5ef7d88e1568](http://api.effechecka.org/view?uuid=fde214ae-b44c-53df-8838-14d55bba8d4a)
 
