@@ -6,9 +6,10 @@ Fresh Data uses the following components:
 1. https://github.com/gimmefreshdata/gimmefreshdata.github.io uses [GitHub pages](https://pages.github.com) and [Jekyll](https://jekyllrb.com) to provide web pages at http://gimmefreshdata.github.io 
 1. [Archive](http://archive.effechecka.org) uses [Jenkins](http://jenkins-ci.org) to manage occurrence data archives and notifications. 
 1. https://github.com/jhpoelen/effechecka uses [Akka](http://akka.io) to run the [[api]] as a service and notify subscribers of new data.
-1. the spark job at https://github.com/bio-guoda/idigbio-spark uses [Apache Spark](http://spark.apache.org) and [Kafka](http://kafka.apache.org) to crunch the data archives and populate monitors with relevant occurrence data and publish notification. 
-1. Both the [[api]] and the [spark job](https://github.com/bio-guoda/idigbio-spark) use http://cassandra.apache.org to persist monitors and searches, cache monitor results and store subscriber information.
-1. [Mesos](http://mesos.apache.org) + [Marathon](https://github.com/mesosphere/marathon) to run [[api]], [Cassandra](http://cassandra.apache.org), [Apache Spark](http://spark.apache.org), [Kafka](http://kafka.apache.org)
+1. the spark job at https://github.com/bio-guoda/idigbio-spark uses [Apache Spark v1.6.1](http://spark.apache.org), [Mesos v0.23](http://mesos.apache.org) and [Kafka v0.9.0.0](http://kafka.apache.org) to crunch the data archives and populate monitors with relevant occurrence data and publish notification. 
+1. Both the [[api]] and the [spark job](https://github.com/bio-guoda/idigbio-spark) use [Cassandra v2.1.15](http://cassandra.apache.org) to persist monitors and searches, cache monitor results and store subscriber information.
+1. [Mesos v0.23](http://mesos.apache.org) + [Marathon](https://github.com/mesosphere/marathon) to run [[api]], [Apache Spark](http://spark.apache.org), and [Kafka v0.9.0.0](http://kafka.apache.org). Cassandra runs as a service outside of Mesos/Marathon (see https://github.com/gimmefreshdata/freshdata/issues/37).
+
 
 # dynamics
 Roughly three workflows are supported: subscribe, add archive and notify.
