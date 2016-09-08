@@ -79,7 +79,7 @@ limit | no | ```20``` | maximum amount of occurrences to be returned
 
 Example:
 
-Get 2 occurrences of birds (Aves) or insects (Insecta) in the Boston area: [/monitoredOccurrences.tsv?limit=2&source=gbif](http://api.effechecka.org/monitoredOccurrences.tsv?limit=2&source=gbif)
+Get 2 monitored occurrences provided by GBIF: [/monitoredOccurrences.tsv?limit=2&source=gbif](http://api.effechecka.org/monitoredOccurrences.tsv?limit=2&source=gbif)
 
 sample response:
 
