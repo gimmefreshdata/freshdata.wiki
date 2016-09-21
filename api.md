@@ -208,7 +208,8 @@ uuid | yes, overrides taxon, wkt and trait selectors
 taxonSelector | yes, only if uuid not present
 wktString | yes, only if uuid not present
 traitSelector | no
-subscriber | yes
+addedBefore | no | ```2016-01-01``` | defines date _before_ which occurrences were first added to fresh data expressed in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) encoded date time
+addedAfter | no | ```2015-01-02``` | defines date _after_ which occurrences were first added to fresh data expressed in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) encoded date time
 
 Example:
 
