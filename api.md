@@ -202,7 +202,7 @@ unsubscribed [mailto:foo@bar]
 
 Shows a web page with information related to the selected occurrence search. 
 
-| query param name | required 
+| query param name | required | description
 --- | --- | ---
 uuid | yes, overrides taxon, wkt and trait selectors
 taxonSelector | yes, only if uuid not present
@@ -215,3 +215,14 @@ Example:
 
 Displays a webpage for occurrences related to birds (Aves) and insects (Insecta) in and around the Boston Area. [/view?uuid=fde214ae-b44c-53df-8838-14d55bba8d4a](http://api.effechecka.org/view?uuid=fde214ae-b44c-53df-8838-14d55bba8d4a)
 
+# /notify
+Notifies relevant subscribers of a specific monitor if there's any occurrences available matching the criteria. 
+
+| query param name | required | description
+--- | --- | ---
+uuid | yes, overrides taxon, wkt and trait selectors
+taxonSelector | yes, only if uuid not present
+wktString | yes, only if uuid not present
+traitSelector | no
+addedBefore | no | ```2016-01-01``` | defines date _before_ which occurrences were first added to fresh data expressed in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) encoded date time
+addedAfter | no | ```2015-01-02``` | defines date _after_ which occurrences were first added to fresh data expressed in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) encoded date time
