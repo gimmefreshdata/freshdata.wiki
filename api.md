@@ -10,8 +10,8 @@ uuid | yes | ```4e072f4b-4275-5f8c-983d-5ef7d88e1568``` | a uuid version type 5 
 taxonSelector | yes if uuid is missing | ```Aves|Insecta``` | pipe delimited list of latin taxon names of any rank
 wktString | yes if uuid is missing | ```POLYGON ((-72.1 41.4, -72.1 43.1, -69.9 43.1, -69.9 41.4, -72.1 41.4))``` | geospatial selection criteria expressed by a [well-known text](https://en.wikipedia.org/wiki/Well-known_text) (wkt) shape 
 traitSelector | no | ```source == idigbio string|eventDate < 2015 datetime``` | pipe delimited list of selection criteria such as eventDate and source with syntax ```[trait name] [operator] [value] [value type]```. 
-addedBefore | no | ```2016-01-01``` | defines date _before_ which occurrences were first added to fresh data expressed in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) encoded date time
-addedAfter | no | ```2015-01-02``` | defines date _after_ which occurrences were first added to fresh data expressed in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) encoded date time
+addedBefore | no | ```2016-01-01``` | include only occurrences that were first added to fresh data _before_ this [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date
+addedAfter | no | ```2015-01-02``` | include only occurrences that were first added to fresh data _after_ this [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date. 
 limit | yes | ```20``` | maximum amount of occurrences to be returned
 
 Example: 
@@ -73,8 +73,8 @@ Returns the list of occurrence ids for specified source that has at least one mo
  query param name | required | example | description
 --- | --- | --- | ---
 source | yes | ```gbif``` | provide the name of a source (e.g. gbif, idigbio) for the monitored occurrences.
-addedBefore | no | ```2016-01-01``` | defines date _before_ which occurrences were first added to fresh data expressed in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) encoded date time
-addedAfter | no | ```2015-01-02``` | defines date _after_ which occurrences were first added to fresh data expressed in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) encoded date time
+addedBefore | no | ```2016-01-01``` | include only occurrences that were first added to fresh data _before_ this [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date
+addedAfter | no | ```2015-01-02``` | include only occurrences that were first added to fresh data _after_ this [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date. 
 limit | no | ```20``` | maximum amount of occurrences to be returned
 
 Example:
@@ -202,21 +202,21 @@ unsubscribed [mailto:foo@bar]
 
 Shows a web page with information related to the selected occurrence search. 
 
-| query param name | required | description
---- | --- | ---
+ query param name | required | example | description
+--- | --- | --- | ---
 uuid | yes, overrides taxon, wkt and trait selectors
 taxonSelector | yes, only if uuid not present
 wktString | yes, only if uuid not present
 traitSelector | no
-addedBefore | no | ```2016-01-01``` | defines date _before_ which occurrences were first added to fresh data expressed in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) encoded date time
-addedAfter | no | ```2015-01-02``` | defines date _after_ which occurrences were first added to fresh data expressed in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) encoded date time
+addedBefore | no | ```2016-01-01``` | include only occurrences that were first added to fresh data _before_ this [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date
+addedAfter | no | ```2015-01-02``` | include only occurrences that were first added to fresh data _after_ this [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date. 
 
 Example:
 
 Displays a webpage for occurrences related to birds (Aves) and insects (Insecta) in and around the Boston Area. [/view?uuid=fde214ae-b44c-53df-8838-14d55bba8d4a](http://api.effechecka.org/view?uuid=fde214ae-b44c-53df-8838-14d55bba8d4a)
 
 # /notify
-Notifies relevant subscribers of a specific monitor if there's any occurrences available matching the criteria. 
+Notifies relevant subscribers of a specific monitor if there is at least one occurrence record matching the criteria. 
 
 query param name | required | example | description
 --- | --- | --- | ---
@@ -224,5 +224,5 @@ uuid | yes, overrides taxon, wkt and trait selectors
 taxonSelector | yes, only if uuid not present
 wktString | yes, only if uuid not present
 traitSelector | no
-addedBefore | no | ```2016-01-01``` | defines date _before_ which occurrences were first added to fresh data expressed in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) encoded date time
-addedAfter | no | ```2015-01-02``` | defines date _after_ which occurrences were first added to fresh data expressed in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) encoded date time
+addedBefore | no | ```2016-01-01``` | include only occurrences that were first added to fresh data _before_ this [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date
+addedAfter | no | ```2015-01-02``` | include only occurrences that were first added to fresh data _after_ this [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date. 
