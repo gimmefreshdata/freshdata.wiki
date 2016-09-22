@@ -218,8 +218,8 @@ Displays a webpage for occurrences related to birds (Aves) and insects (Insecta)
 # /notify
 Notifies relevant subscribers of a specific monitor if there's any occurrences available matching the criteria. 
 
-| query param name | required | description
---- | --- | ---
+query param name | required | example | description
+--- | --- | --- | ---
 uuid | yes, overrides taxon, wkt and trait selectors
 taxonSelector | yes, only if uuid not present
 wktString | yes, only if uuid not present
