@@ -36,7 +36,6 @@ B.3. Setup local so that api.effecheck.org points to 127.0.0.1:8888
 
 B.4. http://gimmefreshdata.github.io/
 
-
 # A. Install the following, in this order:
 ## A.1 Apache Mesos
 I followed the steps to download, install, run examples here:
@@ -44,6 +43,7 @@ http://mesos.apache.org/gettingstarted/
 An instruction to build is also available here, if you need to build your package.
 
 To test if installation works:
+
 Change into build directory.
 ```$ cd build```
 
