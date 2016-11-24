@@ -270,3 +270,31 @@ Step 2: Then edit your /etc/hosts or /private/etc/hosts file and add the followi
 ```10.0.0.1 api.effechecka.org```
 
 Step 3: Now if your browser requests for api.effechecka.org it will point to your local 127.0.0.1:8888
+
+##B.4. http://gimmefreshdata.github.io/
+
+Running FreshData locally - a Jekyll site:
+Fork a copy of gimmefreshdata.github.io.git then build jekyll so you can run portal locally: localhost:4000
+
+Step 1: Fork a copy of gimmefreshdata.github.io.git to your own account (e.g. https://github.com/eliagbayani)
+Step 2: Clone it:
+```
+$ git clone https://github.com/eliagbayani/gimmefreshdata.github.io.git
+$ cd to gimmefreshdata.github.io
+(Optional) Add an upstream to original repo:
+$ git remote add upstream https://github.com/gimmefreshdata/gimmefreshdata.github.io.git
+```
+
+Steps to update my fork from main:
+```
+$ git fetch upstream
+$ git merge upstream/master
+```
+Step 3: Build jekyll:
+```
+$ brew install ruby | exit terminal | open terminal again
+$ jekyll build
+$ jekyll serve --incremental --watch
+-> to run FreshData
+```
+open browser: localhost:4000
