@@ -3,7 +3,9 @@ Setting-up FreshData locally on a Mac OS X (Yosemite ver 10.10.5)
 Purpose of which is to understand how the different applications are used, connected and installed locally on a Mac.
 
 # A. Install the following, in this order:
+
 A.1. Apache Mesos
+
 A.2. Apache ZooKeeper
 A.3. Apache Marathon (pre-requisites are Apache Mesos and Apache ZooKeeper)
 A.4. Apache Cassandra
