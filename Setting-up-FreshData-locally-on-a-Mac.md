@@ -298,3 +298,8 @@ $ jekyll serve --incremental --watch
 -> to run FreshData
 ```
 open browser: localhost:4000
+
+****
+This document is as of 23-Nov-2016. I expect updates in the next days to come. 
+Especially regarding the failing (unhealthy) 'effechecka-api'.
+****
