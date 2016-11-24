@@ -60,14 +60,17 @@ Visit the mesos web page: http://127.0.0.1:5050
 
 ## A.2. Apache ZooKeeper
 I used the ZooKeeper site: https://zookeeper.apache.org/
-2.1 download the installation file (e.g. zookeeper-3.4.9.tar.gz) from http://www.apache.org/dyn/closer.cgi/zookeeper/
 
-2.2 extract and go to installation notes found here:
+2.1. download the installation file (e.g. zookeeper-3.4.9.tar.gz) from: 
+http://www.apache.org/dyn/closer.cgi/zookeeper/
+
+2.2. extract and go to installation notes found here:
+
 installation notes: ~/Downloads/zookeeper-3.4.9/docs/zookeeperStarted.html
 
-2.3 Create the configuration file described in the doc.
+2.3. Create the configuration file described in the doc.
 
-2.4 Run the server:
+2.4. Run the server:
 
 ```
 $ cd ~/Downloads/zookeeper-3.4.9/
