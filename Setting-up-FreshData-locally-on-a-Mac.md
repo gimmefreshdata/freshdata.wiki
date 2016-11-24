@@ -45,13 +45,15 @@ An instruction to build is also available here, if you need to build your packag
 To test if installation works:
 
 Change into build directory.
+
 ```$ cd build```
 
 Start mesos master (Ensure work directory exists and has proper permissions).
+
 ```$ ./bin/mesos-master.sh --ip=127.0.0.1 --work_dir=/var/lib/mesos```
 
 Start mesos agent (Ensure work directory exists and has proper permissions).
+
 ```$ ./bin/mesos-agent.sh --master=127.0.0.1:5050 --work_dir=/var/lib/mesos```
 
-Visit the mesos web page.
-http://127.0.0.1:5050
+Visit the mesos web page: http://127.0.0.1:5050
