@@ -178,3 +178,33 @@ Step 4: Build your local Jekyll site
 
 ##A.7. Apache or NGINX
 I chose Apache since I'm using it already for other projects.
+
+#B. Run applications:
+
+I was given by Jorrit access to server c18node15 as user 'int'. 
+Here I copied some of the folders directly to my local machine.
+If folder starts with /c18node15/, that means that is copied from the remote server int@c18node15.
+
+##B.1. Run each as a system service: Mesos, ZooKeeper, Marathon, Cassandra (in order)
+Enter in command-line the following entries:
+
+Mesos: (run both master and slave)
+```
+c18node15/mesos-0.23.1/build: ./bin/mesos-master.sh --zk=zk://127.0.0.1:2181/mesos --port=5050 --log_dir=/var/log/mesos --ip=127.0.0.1 --quorum=1 --work_dir=/var/lib/mesos
+c18node15/mesos-0.23.1/build: ./bin/mesos-slave.sh --master=zk://127.0.0.1:2181/mesos --log_dir=/var/log/mesos --resources=cpus:1;mem:10000 --work_dir=/Users/eliagbayani/FreshData/c18node15/data/tmp-mesos
+```
+Check web UI: http://localhost:5050/
+
+ZooKeeper:
+
+```~/Downloads/zookeeper-3.4.9: bin/zkServer.sh start```
+
+Marathon:
+```
+~/Downloads/marathon-1.1.1: MESOS_NATIVE_JAVA_LIBRARY=/usr/local/lib/libmesos.dylib ./bin/start --master zk://127.0.0.1:2181/mesos --zk zk://127.0.0.1:2181/marathon --http_port 8082 --http_address localhost
+```
+Check web UI: http://localhost:8082/
+
+Cassandra:
+```/cassandra -f```
+->that is if this hasn't ran yet upon boot.
