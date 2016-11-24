@@ -104,3 +104,18 @@ Launch ZooKeeper:
 Run Marathon server: 
 
 ```~/Downloads/marathon-1.1.1: ./bin/start --master zk://127.0.0.1:2181/mesos --zk zk://127.0.0.1:2181/marathon --http_port 8082 --http_address localhost```
+
+##A.4. Apache Cassandra
+Configuring Cassandra: http://cassandra.apache.org/doc/latest/getting_started/configuring.html
+
+I used this steps in installing Cassandra in Mac OS X:
+https://gist.github.com/hkhamm/a9a2b45dd749e5d3b3ae
+To have launchd start cassandra now and restart at login:
+  brew services start cassandra
+  brew services stop cassandra
+  ->to stop service
+Or, if you don't want/need a background service you can just run:
+  cassandra -f
+==> Summary
+$ /usr/local/Cellar/cassandra/3.7: 5,703 files, 135.8M
+
