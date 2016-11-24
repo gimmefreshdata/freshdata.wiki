@@ -160,14 +160,15 @@ cd eli-jekyll-site
 ```
 
 Step 2: Install Jekyll using Bundler
+
 Add to Gemfile these two lines:
 ```
 source 'https://rubygems.org'
 gem 'github-pages', group: :jekyll_plugins
 ```
 
-Step 3 (optional): Generate Jekyll site files
-then edit Gemfile:
+Step 3 (optional): Generate Jekyll site files then edit Gemfile:
+
 - comment this line: "jekyll", "3.2.1"
 - uncomment this line: gem "github-pages", group :jekyll_plugins
 
