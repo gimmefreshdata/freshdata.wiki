@@ -292,7 +292,7 @@ $ git merge upstream/master
 ```
 Step 3: Build jekyll:
 ```
-$ brew install ruby | exit terminal | open terminal again
+$ cd gimmefreshdata.github.io
 $ jekyll build
 $ jekyll serve --incremental --watch
 -> to run FreshData
