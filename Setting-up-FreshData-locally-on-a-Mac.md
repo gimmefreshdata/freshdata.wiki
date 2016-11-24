@@ -128,6 +128,7 @@ $ /usr/local/Cellar/cassandra/3.7: 5,703 files, 135.8M
 
 ##A.5. Jenkins
 Installed jenkins from (used the OS X installer): https://jenkins.io/
+
 https://wiki.jenkins-ci.org/display/JENKINS/Thanks+for+using+OSX+Installer
 
 Steps to connect Jenkins to Mesos - https://github.com/jenkinsci/mesos-plugin
