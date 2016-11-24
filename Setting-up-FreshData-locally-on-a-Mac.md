@@ -217,10 +217,10 @@ Cassandra:
 
 I. Sources:
 
-1. For kafka:
+* For kafka:
 I copied this folder /kafka_2.11-0.9.0.0/ from remote c18node15
 
-2. For spark-mesos-cluster-dispatcher:
+* For spark-mesos-cluster-dispatcher:
 I downloaded this file: http://d3kbcqa49mib13.cloudfront.net/spark-2.0.1-bin-hadoop2.7.tgz and extracted it.
 Gives me the folder: /effechecka-master/
 
@@ -235,7 +235,7 @@ I had mine have this entry:
   -Deffechecka.spark.job.jar=/Users/eliagbayani/FreshData/z_remote_jars/iDigBio-LD-assembly-1.5.5.jar
 ```
 
-3. For effechecka-notifier, effechecka-api:
+* For effechecka-notifier, effechecka-api:
 
 I downloaded this file https://github.com/jhpoelen/effechecka/archive/master.zip and extracted it.
 
@@ -253,6 +253,6 @@ Then copy-paste in Marathon UI.
 * effechecka-notifier.json
 * effechecka-api.json
 
-**
+****
 As of now, I'm able to launch 3 of 4 apps successfully. My 'effechecka-api' is still unhealthy (failing). Some configuration or file(s) is missing for this app.
-**
+****
