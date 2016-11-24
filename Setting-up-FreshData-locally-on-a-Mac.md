@@ -256,3 +256,18 @@ Then copy-paste in Marathon UI.
 ****
 As of now, I'm able to launch 3 of 4 apps successfully. My 'effechecka-api' is still unhealthy (failing). Some configuration or file(s) is missing for this app.
 ****
+
+##B.3. Setup local system so that api.effecheck.org points to 127.0.0.1:8888
+
+Steps:
+1. Enter these two lines on command-line
+```
+$ sudo ifconfig lo0 10.0.0.1 alias
+$ echo "rdr pass on lo0 inet proto tcp from any to 10.0.0.1 port 80 -> 127.0.0.1 port 8888" | sudo pfctl -ef -
+```
+
+2. Then edit your /etc/hosts or /private/etc/hosts file and add the following line to map your domain to 10.0.0.1.
+
+```10.0.0.1 api.effechecka.org```
+
+3. Now if your browser requests for api.effechecka.org it will point to your local 127.0.0.1:8888
