@@ -79,3 +79,22 @@ $ bin/zkServer.sh start
 
 *By default, ZooKeeper runs on port 2181
 
+##A.3. Apache Marathon
+I used the steps here: https://mesosphere.github.io/marathon/docs/
+I used the option: From a Tarball
+Download and unpack the latest Marathon release.
+```
+$ curl -O http://downloads.mesosphere.com/marathon/v1.1.1/marathon-1.1.1.tgz
+$ tar xzf marathon-1.1.1.tgz
+```
+Both Mesos and ZooKeeper need to be running in order to launch Marathon.
+
+Launch Mesos (master & slave):
+mesos-0.23.1/build: ./bin/mesos-master.sh --zk=zk://127.0.0.1:2181/mesos --port=5050 --log_dir=/var/log/mesos --ip=127.0.0.1 --quorum=1 --work_dir=/var/lib/mesos
+mesos-0.23.1/build: ./bin/mesos-slave.sh --master=zk://127.0.0.1:2181/mesos --log_dir=/var/log/mesos --resources=cpus:1;mem:10000 --work_dir=/var/data/tmp-mesos
+
+Launch ZooKeeper:
+```~/Downloads/zookeeper-3.4.9: bin/zkServer.sh start```
+
+Run Marathon server: 
+```~/Downloads/marathon-1.1.1: ./bin/start --master zk://127.0.0.1:2181/mesos --zk zk://127.0.0.1:2181/marathon --http_port 8082 --http_address localhost```
