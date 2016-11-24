@@ -8,7 +8,8 @@ A.1. Apache Mesos
 
 A.2. Apache ZooKeeper
 
-A.3. Apache Marathon (pre-requisites are Apache Mesos and Apache ZooKeeper)
+[A.3. Apache Marathon (pre-requisites are Apache Mesos and Apache ZooKeeper)
+](https://github.com/gimmefreshdata/freshdata/wiki/Setting-up-FreshData-locally-on-a-Mac#a3-apache-marathon)
 
 A.4. Apache Cassandra
 
