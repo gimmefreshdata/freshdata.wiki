@@ -154,8 +154,10 @@ $ gem install bundler
 ```
 
 Step 1: Create a local repository for your Jekyll site
+```
 git init eli-jekyll-site
 cd eli-jekyll-site
+```
 
 Step 2: Install Jekyll using Bundler
 Add to Gemfile these two lines:
