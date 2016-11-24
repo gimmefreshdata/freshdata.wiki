@@ -236,10 +236,13 @@ I had mine have this entry:
 ```
 
 3. For effechecka-notifier, effechecka-api:
+
 I downloaded this file https://github.com/jhpoelen/effechecka/archive/master.zip and extracted it.
+
 Gives me the folder: /spark-2.0.1-bin-hadoop2.7/
 
 II. Using Marathon UI (http://localhost:8082/), we will launch these 4 applications.
+
 Applications -> Create Application -> then load the respective json files for each:
 
 Edit each json file so it reflects your local setup (path where files are located in your system).
@@ -250,4 +253,6 @@ Then copy-paste in Marathon UI.
 * effechecka-notifier.json
 * effechecka-api.json
 
+**
 As of now, I'm able to launch 3 of 4 apps successfully. My 'effechecka-api' is still unhealthy (failing). Some configuration or file(s) is missing for this app.
+**
