@@ -4,17 +4,28 @@ Purpose of which is to understand how the different applications are used, conne
 
 # A. Install the following, in this order:
 
-A.1. Apache Mesos</br>
+A.1. Apache Mesos
+
 A.2. Apache ZooKeeper
+
 A.3. Apache Marathon (pre-requisites are Apache Mesos and Apache ZooKeeper)
+
 A.4. Apache Cassandra
+
 A.5. Jenkins
+
 A.6. Jekyll
+
 A.7. Apache or NGINX
+
 # B. Run applications:
+
 B.1. Run each as a system service: Mesos, ZooKeeper, Marathon, Cassandra
+
 B.2. Run through Marathon UI: kafka, spark-mesos-cluster-dispatcher, effechecka-notifier, effechecka-api
+
 B.3. Setup local so that api.effecheck.org points to 127.0.0.1:8888
+
 B.4. http://gimmefreshdata.github.io/
 
 
