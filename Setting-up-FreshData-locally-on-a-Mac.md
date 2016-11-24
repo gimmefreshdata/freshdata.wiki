@@ -20,7 +20,11 @@ A.7. Apache or NGINX
 
 # B. Run applications:
 
-B.1. Run each as a system service: Mesos, ZooKeeper, Marathon, Cassandra
+B.1. Run each as a system service: 
+* Mesos, 
+* ZooKeeper, 
+* Marathon, 
+* Cassandra
 
 B.2. Run through Marathon UI: 
 * kafka, 
