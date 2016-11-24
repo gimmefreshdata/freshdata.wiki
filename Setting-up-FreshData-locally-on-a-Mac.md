@@ -208,3 +208,44 @@ Check web UI: http://localhost:8082/
 Cassandra:
 ```/cassandra -f```
 ->that is if this hasn't ran yet upon boot.
+
+##B.2. Run through Marathon UI all 4 apps: 
+* kafka, 
+* spark-mesos-cluster-dispatcher, 
+* effechecka-notifier, 
+* effechecka-api
+
+I. Sources:
+1. For kafka:
+I copied this folder /kafka_2.11-0.9.0.0/ from remote c18node15
+
+2. For spark-mesos-cluster-dispatcher:
+I downloaded this file: http://d3kbcqa49mib13.cloudfront.net/spark-2.0.1-bin-hadoop2.7.tgz and extracted it.
+Gives me the folder: /effechecka-master/
+First, edit /effechecka-master/run.sh, so it reflects your local setup.
+I had mine have this entry:
+```
+  #!/bin/bash
+  sbt "run-main effechecka.WebApi" \
+  -Deffechecka.host=0.0.0.0 \
+  -Deffechecka.data.dir=/Users/eliagbayani/FreshData/c18node15/data/ \
+  -Deffechecka.spark.master.url=mesos://127.0.0.1:5050 \
+  -Deffechecka.spark.job.jar=/Users/eliagbayani/FreshData/z_remote_jars/iDigBio-LD-assembly-1.5.5.jar
+```
+
+3. For effechecka-notifier, effechecka-api:
+I downloaded this file https://github.com/jhpoelen/effechecka/archive/master.zip and extracted it.
+Gives me the folder: /spark-2.0.1-bin-hadoop2.7/
+
+II. Using Marathon UI (http://localhost:8082/), we will launch these 4 applications.
+Applications -> Create Application -> then load the respective json files for each:
+
+Edit each json file so it reflects your local setup (path where files are located in your system).
+Then copy-paste in Marathon UI.
+
+* kafka.json
+* spark-mesos-cluster-dispatcher.json
+* effechecka-notifier.json
+* effechecka-api.json
+
+As of now, I'm able to launch 3 of 4 apps successfully. My 'effechecka-api' is still unhealthy (failing). Some configuration or file(s) is missing for this app.
