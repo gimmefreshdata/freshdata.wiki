@@ -22,7 +22,11 @@ A.7. Apache or NGINX
 
 B.1. Run each as a system service: Mesos, ZooKeeper, Marathon, Cassandra
 
-B.2. Run through Marathon UI: kafka, spark-mesos-cluster-dispatcher, effechecka-notifier, effechecka-api
+B.2. Run through Marathon UI: 
+* kafka, 
+* spark-mesos-cluster-dispatcher, 
+* effechecka-notifier, 
+* effechecka-api
 
 B.3. Setup local so that api.effecheck.org points to 127.0.0.1:8888
 
