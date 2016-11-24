@@ -223,6 +223,7 @@ I copied this folder /kafka_2.11-0.9.0.0/ from remote c18node15
 2. For spark-mesos-cluster-dispatcher:
 I downloaded this file: http://d3kbcqa49mib13.cloudfront.net/spark-2.0.1-bin-hadoop2.7.tgz and extracted it.
 Gives me the folder: /effechecka-master/
+
 First, edit /effechecka-master/run.sh, so it reflects your local setup.
 I had mine have this entry:
 ```
