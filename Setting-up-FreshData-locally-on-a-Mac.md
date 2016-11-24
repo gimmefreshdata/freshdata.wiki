@@ -110,12 +110,18 @@ Configuring Cassandra: http://cassandra.apache.org/doc/latest/getting_started/co
 
 I used this steps in installing Cassandra in Mac OS X:
 https://gist.github.com/hkhamm/a9a2b45dd749e5d3b3ae
+
 To have launchd start cassandra now and restart at login:
+
+```
   brew services start cassandra
   brew services stop cassandra
   ->to stop service
+```
 Or, if you don't want/need a background service you can just run:
-  cassandra -f
-==> Summary
-$ /usr/local/Cellar/cassandra/3.7: 5,703 files, 135.8M
+```  cassandra -f```
 
+==> Summary
+```
+$ /usr/local/Cellar/cassandra/3.7: 5,703 files, 135.8M
+```
