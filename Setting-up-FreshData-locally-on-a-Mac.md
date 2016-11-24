@@ -1,0 +1,37 @@
+Setting-up FreshData locally on a Mac OS X (Yosemite ver 10.10.5)
+
+Purpose of which is to understand how the different applications are used, connected and installed locally on a Mac.
+
+# A. Install the following, in this order:
+A.1. Apache Mesos
+A.2. Apache ZooKeeper
+A.3. Apache Marathon (pre-requisites are Apache Mesos and Apache ZooKeeper)
+A.4. Apache Cassandra
+A.5. Jenkins
+A.6. Jekyll
+A.7. Apache or NGINX
+# B. Run applications:
+B.1. Run each as a system service: Mesos, ZooKeeper, Marathon, Cassandra
+B.2. Run through Marathon UI: kafka, spark-mesos-cluster-dispatcher, effechecka-notifier, effechecka-api
+B.3. Setup local so that api.effecheck.org points to 127.0.0.1:8888
+B.4. http://gimmefreshdata.github.io/
+
+
+# A. Install the following, in this order:
+## A.1 Apache Mesos
+I followed the steps to download, install, run examples here:
+http://mesos.apache.org/gettingstarted/
+An instruction to build is also available here, if you need to build your package.
+
+To test if installation works:
+Change into build directory.
+```$ cd build```
+
+Start mesos master (Ensure work directory exists and has proper permissions).
+```$ ./bin/mesos-master.sh --ip=127.0.0.1 --work_dir=/var/lib/mesos```
+
+Start mesos agent (Ensure work directory exists and has proper permissions).
+```$ ./bin/mesos-agent.sh --master=127.0.0.1:5050 --work_dir=/var/lib/mesos```
+
+Visit the mesos web page.
+http://127.0.0.1:5050
