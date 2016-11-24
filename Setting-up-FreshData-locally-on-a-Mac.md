@@ -138,3 +138,37 @@ Starting/stopping the service
 sudo launchctl load /Library/LaunchDaemons/org.jenkins-ci.plist
 sudo launchctl unload /Library/LaunchDaemons/org.jenkins-ci.plist
 ```
+
+##A.6. Jekyll
+Main Jekyll site: https://jekyllrb.com/docs/usage/
+
+Followed steps here to install Jekyll on Mac OS X: https://help.github.com/articles/setting-up-your-github-pages-site-locally-with-jekyll/
+
+Requirements:
+```
+$ brew install ruby
+->close terminal, open new terminal, 
+$ ruby —-version
+-> check ruby version; ruby 2.3.1p112 (2016-04-26 revision 54768) [x86_64-darwin14]
+$ gem install bundler
+```
+
+Step 1: Create a local repository for your Jekyll site
+git init eli-jekyll-site
+cd eli-jekyll-site
+
+Step 2: Install Jekyll using Bundler
+Add to Gemfile these two lines:
+```
+source 'https://rubygems.org'
+gem 'github-pages', group: :jekyll_plugins
+```
+
+Step 3 (optional): Generate Jekyll site files
+then edit Gemfile:
+- comment this line: "jekyll", "3.2.1"
+- uncomment this line: gem "github-pages", group :jekyll_plugins
+
+Step 4 Build your local Jekyll site
+
+```bundle exec jekyll new . --force```
