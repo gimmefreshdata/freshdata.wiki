@@ -11,7 +11,7 @@ Purpose of which is to understand how the different applications are used, conne
 [A.3. Apache Marathon (pre-requisites are Apache Mesos and Apache ZooKeeper)
 ](https://github.com/gimmefreshdata/freshdata/wiki/Setting-up-FreshData-locally-on-a-Mac#a3-apache-marathon)
 
-A.4. Apache Cassandra
+[A.4. Apache Cassandra](https://github.com/gimmefreshdata/freshdata/wiki/Setting-up-FreshData-locally-on-a-Mac#a4-apache-cassandra)
 
 A.5. Jenkins
 
