@@ -180,6 +180,7 @@ Step 4: Build your local Jekyll site
 ##A.7. Apache or NGINX
 I chose Apache since I'm using it already for other projects.
 
+
 #B. Run applications:
 
 I was given by Jorrit access to server c18node15 as user 'int'. 
