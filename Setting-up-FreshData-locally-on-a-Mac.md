@@ -19,7 +19,7 @@ Purpose of which is to understand how the different applications are used, conne
 
 [A.7. Apache or NGINX](https://github.com/gimmefreshdata/freshdata/wiki/Setting-up-FreshData-locally-on-a-Mac#a7-apache-or-nginx)
 
-[# B. Run applications:](https://github.com/gimmefreshdata/freshdata/wiki/Setting-up-FreshData-locally-on-a-Mac#b-run-applications-1)
+# B. Run applications:
 
 B.1. Run each as a system service: 
 * Mesos, 
