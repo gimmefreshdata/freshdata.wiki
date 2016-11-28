@@ -33,7 +33,7 @@ Purpose of which is to understand how the different applications are used, conne
 * effechecka-notifier, 
 * effechecka-api
 
-B.3. Setup local so that api.effecheck.org points to 127.0.0.1:8888
+[B.3. Setup local so that api.effecheck.org points to 127.0.0.1:8888](https://github.com/gimmefreshdata/freshdata/wiki/Setting-up-FreshData-locally-on-a-Mac#b3-setup-local-system-so-that-apieffecheckorg-points-to-1270018888)
 
 B.4. http://gimmefreshdata.github.io/
 
