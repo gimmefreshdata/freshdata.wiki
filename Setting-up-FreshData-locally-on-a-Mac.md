@@ -262,6 +262,7 @@ As of now, I'm able to launch 3 of 4 apps successfully. My 'effechecka-api' is s
 ****
 
 ##B.3. Setup local system so that api.effecheck.org points to 127.0.0.1:8888
+From the [effechecka-api.json](https://dl.dropboxusercontent.com/u/5763406/freshdata/json/effechecka-api.json), you can see that it is running using port 8888. In our case 127.0.0.1:8888.
 
 Step 1: Enter these two lines on command-line
 ```
