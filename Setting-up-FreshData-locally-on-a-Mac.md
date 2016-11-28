@@ -27,7 +27,7 @@ Purpose of which is to understand how the different applications are used, conne
 * Marathon, 
 * Cassandra
 
-B.2. Run through Marathon UI: 
+[B.2. Run through Marathon UI:](https://github.com/gimmefreshdata/freshdata/wiki/Setting-up-FreshData-locally-on-a-Mac#b2-run-through-marathon-ui-all-4-apps)
 * kafka, 
 * spark-mesos-cluster-dispatcher, 
 * effechecka-notifier, 
