@@ -13,7 +13,7 @@ Purpose of which is to understand how the different applications are used, conne
 
 [A.4. Apache Cassandra](https://github.com/gimmefreshdata/freshdata/wiki/Setting-up-FreshData-locally-on-a-Mac#a4-apache-cassandra)
 
-A.5. Jenkins
+[A.5. Jenkins](https://github.com/gimmefreshdata/freshdata/wiki/Setting-up-FreshData-locally-on-a-Mac#a5-jenkins)
 
 A.6. Jekyll
 
