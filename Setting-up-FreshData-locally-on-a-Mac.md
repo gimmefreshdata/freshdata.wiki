@@ -21,7 +21,7 @@ Purpose of which is to understand how the different applications are used, conne
 
 # B. Run applications:
 
-B.1. Run each as a system service: 
+[B.1. Run each as a system service:](https://github.com/gimmefreshdata/freshdata/wiki/Setting-up-FreshData-locally-on-a-Mac#b1-run-each-as-a-system-service-mesos-zookeeper-marathon-cassandra-in-order) 
 * Mesos, 
 * ZooKeeper, 
 * Marathon, 
