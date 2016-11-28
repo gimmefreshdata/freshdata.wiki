@@ -15,7 +15,7 @@ Purpose of which is to understand how the different applications are used, conne
 
 [A.5. Jenkins](https://github.com/gimmefreshdata/freshdata/wiki/Setting-up-FreshData-locally-on-a-Mac#a5-jenkins)
 
-A.6. Jekyll
+[A.6. Jekyll](https://github.com/gimmefreshdata/freshdata/wiki/Setting-up-FreshData-locally-on-a-Mac#a6-jekyll)
 
 A.7. Apache or NGINX
 
