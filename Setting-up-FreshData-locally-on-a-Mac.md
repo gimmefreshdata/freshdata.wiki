@@ -6,7 +6,7 @@ Purpose of which is to understand how the different applications are used, conne
 
 [A.1. Apache Mesos](https://github.com/gimmefreshdata/freshdata/wiki/Setting-up-FreshData-locally-on-a-Mac#a1-apache-mesos)
 
-A.2. Apache ZooKeeper
+[A.2. Apache ZooKeeper](https://github.com/gimmefreshdata/freshdata/wiki/Setting-up-FreshData-locally-on-a-Mac#a2-apache-zookeeper)
 
 [A.3. Apache Marathon (pre-requisites are Apache Mesos and Apache ZooKeeper)
 ](https://github.com/gimmefreshdata/freshdata/wiki/Setting-up-FreshData-locally-on-a-Mac#a3-apache-marathon)
