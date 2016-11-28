@@ -4,7 +4,7 @@ Purpose of which is to understand how the different applications are used, conne
 
 # A. Install the following, in this order:
 
-A.1. Apache Mesos
+[A.1. Apache Mesos](https://github.com/gimmefreshdata/freshdata/wiki/Setting-up-FreshData-locally-on-a-Mac#a1-apache-mesos)
 
 A.2. Apache ZooKeeper
 
