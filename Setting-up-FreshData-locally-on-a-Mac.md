@@ -250,10 +250,12 @@ Applications -> Create Application -> then load the respective json files for ea
 Edit each json file so it reflects your local setup (path where files are located in your system).
 Then copy-paste in Marathon UI.
 
-* kafka.json
-* spark-mesos-cluster-dispatcher.json
-* effechecka-notifier.json
-* effechecka-api.json
+* [kafka.json](https://dl.dropboxusercontent.com/u/5763406/freshdata/json/kafka.json
+)
+* [spark-mesos-cluster-dispatcher.json](https://dl.dropboxusercontent.com/u/5763406/freshdata/json/spark-mesos-cluster-dispatcher.json
+)
+* [effechecka-notifier.json](https://dl.dropboxusercontent.com/u/5763406/freshdata/json/effechecka-notifier.json)
+* [effechecka-api.json](https://dl.dropboxusercontent.com/u/5763406/freshdata/json/effechecka-api.json)
 
 ****
 As of now, I'm able to launch 3 of 4 apps successfully. My 'effechecka-api' is still unhealthy (failing). Some configuration or file(s) is missing for this app.
