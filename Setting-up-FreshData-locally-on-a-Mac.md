@@ -142,7 +142,7 @@ sudo launchctl unload /Library/LaunchDaemons/org.jenkins-ci.plist
 
 Additional dependencies for Jenkins when using FreshData:
 
-* Install:
+* Install tools needed. Console output will also show you the errors if you don't add these.
 
 1. wget (e.g. brew install wget)
 2. md5sha1sum (e.g. brew install md5sha1sum)
