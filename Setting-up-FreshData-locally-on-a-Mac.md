@@ -141,6 +141,7 @@ sudo launchctl unload /Library/LaunchDaemons/org.jenkins-ci.plist
 ```
 
 Additional dependencies for Jenkins when using FreshData:
+
 1. Install:
 - brew install wget
 - brew install md5sha1sum
@@ -148,13 +149,14 @@ Additional dependencies for Jenkins when using FreshData:
 
 2. Edit file: org.jenkins-ci.plist. Add PATH variable for all those tools needed processing the sh scripts when building jobs.
 e.g.
+```
 <dict>
   <key>JENKINS_HOME</key>
   <string>/Users/Shared/Jenkins/Home</string>
   <key>PATH</key>
   <string>/usr/local/bin:/usr/bin</string>
 </dict>
-
+```
 3. Another option for #2 is to put symlinks, so Jenkins can find the command being used.
 e.g.
 ln -s /usr/local/bin/wget /opt/local/bin/wget
