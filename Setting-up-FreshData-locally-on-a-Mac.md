@@ -164,7 +164,7 @@ e.g.
 ln -s /usr/local/bin/wget /opt/local/bin/wget
 ln -s /bin/sh /usr/local/bin/sh
 ```
-* Additional steps if you want Jenkins to use Java 8 found here:
+* Additional steps if you want Jenkins to use Java 8 is found here:
 https://wiki.jenkins-ci.org/display/JENKINS/Thanks+for+using+OSX+Installer
 
 ##A.6. Jekyll
