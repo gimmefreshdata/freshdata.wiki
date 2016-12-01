@@ -164,6 +164,8 @@ e.g.
 ln -s /usr/local/bin/wget /opt/local/bin/wget
 ln -s /bin/sh /usr/local/bin/sh
 ```
+* Additional steps if you want Jenkins to use Java 8 found here:
+https://wiki.jenkins-ci.org/display/JENKINS/Thanks+for+using+OSX+Installer
 
 ##A.6. Jekyll
 Main Jekyll site: https://jekyllrb.com/docs/usage/
@@ -173,7 +175,7 @@ Followed steps here to install Jekyll on Mac OS X: https://help.github.com/artic
 Requirements:
 ```
 $ brew install ruby
-->close terminal, open new terminal, 
+-> close terminal, open new terminal, 
 $ ruby —-version
 -> check ruby version; ruby 2.3.1p112 (2016-04-26 revision 54768) [x86_64-darwin14]
 $ gem install bundler
