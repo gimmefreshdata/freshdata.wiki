@@ -5,6 +5,8 @@ Users subscribe to FreshData monitors using http://gimmefreshdata.github.io . Wh
 
 Data providers can register data archives with FreshData using http://archive.effechecka.org. Some data archives are imported once, while others are updated periodically. Whenever data is added, FreshData monitors are updated and subscribers are notified.
 
+Web services are also available listing data records, by provider, which have been sent to a data subscriber, along with metadata about the subscriber's query, and their research interest, if provided. Data providers are thus invited to monitor usage of their data.
+
 FreshData uses technology including, but not limited to, [Apache Spark](http://spark.apache.org) (number crunching), [Apache Mesos](http://mesos.apache.org) (clustering), [Jenkins](http://jenkins-ci.org) (job management), [Cassandra](http://cassandra.apache.org) (monitor cache) and [Kafka](http://kafka.apache.org) (notifications and progress information). For more information see [[architecture]].
 
 # Use Cases
