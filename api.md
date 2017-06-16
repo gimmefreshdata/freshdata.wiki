@@ -169,34 +169,10 @@ sample response:
 ```
 
 # /subscribe
-
-Subscribe to a specific monitor / search. Once you subscribe, you'll get a confirmation message. Also, you'll be notified whenever new occurrences have been added and there's occurrences associated with the provided selector and first added criteria. Note that email addresses are supported using the ```mailto:foo@bar``` url syntax. In addition, webhooks are supported to push notification to url-endpoints e.g. ```http://some.host/updateNow```, where the webhook can provide the selectors in the form of query parameters. For ```mailto:``` urls, a human readable email is sent. When subscribing to search with uuid X (or corresponding taxon/trait/wkt parameters) using a webhooks, a http get request is made using the scheme: ```[provided endpoint]?uuid=X``` where X is the uuid of the search that was subscribed to.
-
-| query param name | required 
---- | --- | ---
-uuid | yes, overrides taxon, wkt and trait selectors
-taxonSelector | yes, only if uuid not present
-wktString | yes, only if uuid not present
-traitSelector | no
-subscriber | yes
-
-Example:
-
-Subscribe the subscriber ```mailto:someEmailAddress``` to receive notifications for birds (Aves) and insects (Insecta) in and around the Boston Area. [/subscribe?uuid=fde214ae-b44c-53df-8838-14d55bba8d4a&subscriber=mailto%3AsomeEmailAddress](http://api.effechecka.org/subscribe?uuid=fde214ae-b44c-53df-8838-14d55bba8d4a&subscriber=mailto%3AsomeEmailAddress)
-
-sample response:
-```
-subscribed [mailto:foo@bar]
-```
+(subscribe is no longer supported as of June 2017)
 
 # /unsubscribe
-
-Same as ```/subscribe``` only to undo the subscription. Also, a confirmation message is sent.
-
-sample response:
-```
-unsubscribed [mailto:foo@bar]
-```
+(subscribe is no longer supported as of June 2017)
 
 # /view
 
