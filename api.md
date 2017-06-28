@@ -89,22 +89,19 @@ occurrenceId
 "0015eb87-59b4-4923-9de0-72dea27e0966"
 ```
 
-# /monitors
+# http://editors.eol.org/FreshData/monitors.php
 
 Returns list of available monitors (aka active searches). 
 
 | query param name | required | comments
 --- | --- | ---
-uuid | no | id uniquely representing query params e.g. ```4e072f4b-4275-5f8c-983d-5ef7d88e1568```
-taxonSelector | no | when taxonSelector is provided, wktString must be provided also
-wktString | no |
-traitSelector | no |
-source | no | include only monitors that include occurrence id from this source
-id | no | include only monitors that include this occurrence id from specified source
+uuid | no | id uniquely representing query params e.g. ```653727f3-3da8-5062-b2f8-94948687afff```
+source | no | include only monitors that include occurrence id from this source; id must be provided also
+id | no | include only monitors that include this occurrence id from specified source; source must be provided also
 
-Example:
+Examples, UUID:
 
-List all monitors / active searches: [/monitors](http://api.effechecka.org/monitors)
+List all monitor / active searches: [/monitors](http://api.effechecka.org/monitors)
 
 example response:
 ```json
@@ -129,43 +126,89 @@ example response:
 }]
 ```
 
-Select a single monitor by search parameters or uuid: [/monitors?uuid=93ac6418-e1a7-5697-a117-fd8ef9453826](http://api.effechecka.org/monitors?uuid=93ac6418-e1a7-5697-a117-fd8ef9453826)
+Select a single monitor by search parameters or uuid: [http://editors.eol.org/FreshData/monitors.php?uuid=653727f3-3da8-5062-b2f8-94948687afff](http://editors.eol.org/FreshData/monitors.php?uuid=653727f3-3da8-5062-b2f8-94948687afff)
 
 sample response:
-```json
-{
-  "selector": {
-    "taxonSelector": "Elasmobranchii",
-    "wktString": "POLYGON ((-98.98681640625 21.207458730482653, -98.98681640625 30.41078179084589, -81.71630859375 30.41078179084589, -81.71630859375 21.207458730482653, -98.98681640625 21.207458730482653))",
-    "traitSelector": "",
-    "uuid": "93ac6418-e1a7-5697-a117-fd8ef9453826"
-  },
-  "status": "ready",
-  "recordCount": 2544
+```{
+    "selector": {
+        "taxonSelector": "",
+        "wktString": "POLYGON ((-76.6900634765625 38.77978137804918, -76.640625 38.91240739487225, -77.19268798828125 39.34916646551957, -77.4810791015625 39.11301365149975, -77.32040405273436 39.052784883296624, -77.54150390625 38.85682013474361, -77.22152709960938 38.65870536210694, -77.19818115234375 38.62008939987629, -77.07046508789061 38.61257832462118, -76.89468383789062 38.649053322140226, -76.74774169921875 38.62116234642254, -76.74156188964844 38.561321083266414, -76.68113708496092 38.541720956040386, -76.6900634765625 38.77978137804918))",
+        "traitSelector": "",
+        "uuid": "653727f3-3da8-5062-b2f8-94948687afff",
+        "Title": "Invader Detectives DC",
+        "Description": "This query is for all biota in the DC metropolitan area and several surrounding counties. It will be filtered through a list removing native and naturalized taxa, to detect potential new invasive species.",
+        "URL": "",
+        "Training_materials": "",
+        "Contact": ""
+    },
+    "status": "ready",
+    "recordCount": 2800218
 }
 ```
 
 
-Example: find monitors that include occurrence id ```http://www.inaturalist.org/observations/142322``` from inaturalist [/monitors?source=inaturalist&id=http://www.inaturalist.org/observations/142322](http://api.effechecka.org/monitors?source=inaturalist&id=http://www.inaturalist.org/observations/142322)
+Example: find monitors that include occurrence id ```http://www.inaturalist.org/observations/142322``` from inaturalist [http://editors.eol.org/FreshData/monitors.php?source=inaturalist&id=http://www.inaturalist.org/observations/142322](http://editors.eol.org/FreshData/monitors.php?source=inaturalist&id=http://www.inaturalist.org/observations/142322)
 
 sample response:
 ```json
-[{
-  "taxonSelector": "Aves|Insecta",
-  "wktString": "POLYGON ((-72.147216796875 41.492120839687786, -72.147216796875 43.11702412135048, -69.949951171875 43.11702412135048, -69.949951171875 41.492120839687786, -72.147216796875 41.492120839687786))",
-  "traitSelector": "",
-  "uuid": "fde214ae-b44c-53df-8838-14d55bba8d4a"
-}, {
-  "taxonSelector": "Insecta|Anas",
-  "wktString": "POLYGON ((-71.89453125 42.431565872579185, -72.147216796875 43.11702412135048, -70.68603515625 42.76314586689494, -71.136474609375 41.86137915587359, -71.89453125 42.431565872579185))",
-  "traitSelector": "source == inaturalist string",
-  "uuid": "7a7a8ce9-fdc9-56bd-94b0-bb7b82c742ef"
-}, {
-  "taxonSelector": "Insecta|Anas",
-  "wktString": "POLYGON ((-71.89453125 42.431565872579185, -72.147216796875 43.11702412135048, -70.68603515625 42.76314586689494, -71.136474609375 41.86137915587359, -71.89453125 42.431565872579185))",
-  "traitSelector": "source == inaturalist string|eventDate < 2013-01-01 datetime|eventDate > 2005-01-01 datetime",
-  "uuid": "a4073aba-391d-50c7-87bd-998b6f5b6f33"
-}]
+[
+    {
+        "taxonSelector": "",
+        "wktString": "GEOMETRYCOLLECTION(POLYGON ((-72.147216796875 41.492120839687786, -72.147216796875 43.11702412135048, -69.949951171875 43.11702412135048, -69.949951171875 41.492120839687786, -72.147216796875 41.492120839687786)),POLYGON ((-73.54248046875 45.042478050891546, -71.35620117187498 45.07352060670971, -71.35620117187498 45.07352060670971, -71.466064453125 44.457309801319305, -71.466064453125 44.457309801319305, -71.905517578125 44.20583500104184, -71.905517578125 44.20583500104184, -72.366943359375 43.15710884095329, -72.366943359375 43.15710884095329, -72.432861328125 42.65012181368022, -72.432861328125 42.65012181368022, -73.388671875 42.71473218539458, -73.597412109375 44.10336537791152, -73.575439453125 44.933696389694674, -73.575439453125 44.933696389694674, -73.54248046875 45.042478050891546)))",
+        "traitSelector": "",
+        "uuid": "69eb3a5b-fc49-5155-b5f1-ecee4b9c274f",
+        "Title": "",
+        "Description": "",
+        "URL": "",
+        "Training_materials": "",
+        "Contact": ""
+    },
+    {
+        "taxonSelector": "",
+        "wktString": "GEOMETRYCOLLECTION(POLYGON ((-72.147216796875 41.492120839687786, -72.147216796875 43.11702412135048, -69.949951171875 43.11702412135048, -69.949951171875 41.492120839687786, -72.147216796875 41.492120839687786)),POLYGON ((-73.54248046875 45.042478050891546, -71.35620117187499 45.07352060670971, -71.35620117187499 45.07352060670971, -71.466064453125 44.457309801319305, -71.466064453125 44.457309801319305, -71.905517578125 44.20583500104184, -71.905517578125 44.20583500104184, -72.366943359375 43.15710884095329, -72.366943359375 43.15710884095329, -72.432861328125 42.65012181368022, -72.432861328125 42.65012181368022, -73.388671875 42.71473218539458, -73.597412109375 44.10336537791152, -73.575439453125 44.933696389694674, -73.575439453125 44.933696389694674, -73.54248046875 45.042478050891546)))",
+        "traitSelector": "",
+        "uuid": "e202e5f8-c42f-55cb-8df4-62fa1adf1d79",
+        "Title": "",
+        "Description": "",
+        "URL": "",
+        "Training_materials": "",
+        "Contact": ""
+    },
+    {
+        "taxonSelector": "Anas|Anura",
+        "wktString": "POLYGON ((-72.147216796875 41.492120839687786, -72.147216796875 43.11702412135048, -69.949951171875 43.11702412135048, -69.949951171875 41.492120839687786, -72.147216796875 41.492120839687786))",
+        "traitSelector": "",
+        "uuid": "06ac07ec-7d99-521b-a768-04ab6013ab27",
+        "Title": "",
+        "Description": "",
+        "URL": "",
+        "Training_materials": "",
+        "Contact": ""
+    },
+    {
+        "taxonSelector": "Aves|Insecta",
+        "wktString": "ENVELOPE(-72.147216796875,-69.949951171875,43.11702412135048,41.49212083968776)",
+        "traitSelector": "",
+        "uuid": "4efe58ff-56e4-56be-9050-cb87f3548459",
+        "Title": "",
+        "Description": "",
+        "URL": "",
+        "Training_materials": "",
+        "Contact": ""
+    },
+    {
+        "taxonSelector": "Aves|Insecta",
+        "wktString": "GEOMETRYCOLLECTION(POLYGON ((-72.147216796875 41.492120839687786, -72.147216796875 43.11702412135048, -69.949951171875 43.11702412135048, -69.949951171875 41.492120839687786, -72.147216796875 41.492120839687786)),POLYGON ((-96.064453125 28.22697003891834, -96.064453125 30.600093873550072, -92.373046875 30.600093873550072, -92.373046875 28.22697003891834, -96.064453125 28.22697003891834)))",
+        "traitSelector": "",
+        "uuid": "51e3251e-7b3a-50c1-8909-6cf9d3cfbf07",
+        "Title": "",
+        "Description": "",
+        "URL": "",
+        "Training_materials": "",
+        "Contact": ""
+    },
+...
+
 ```
 
 # /subscribe
