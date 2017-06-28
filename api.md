@@ -99,31 +99,44 @@ uuid | no | id uniquely representing query params e.g. ```653727f3-3da8-5062-b2f
 source | no | include only monitors that include occurrence id from this source; id must be provided also
 id | no | include only monitors that include this occurrence id from specified source; source must be provided also
 
-Examples, UUID:
+Examples:
 
-List all monitor / active searches: [/monitors](http://api.effechecka.org/monitors)
+List all published monitors: [http://editors.eol.org/FreshData/monitors.php](http://editors.eol.org/FreshData/monitors.php)
 
 example response:
 ```json
 [{
   "selector": {
-    "taxonSelector": "Junonia coenia",
-    "wktString": "POLYGON ((-121.8408203870058 33.92899132423595, -121.8408203870058 36.21257814683064, -118.72070319950582 36.21257814683064, -118.72070319950582 33.92899132423595, -121.8408203870058 33.92899132423595))",
-    "traitSelector": "",
-    "uuid": "2fc272bb-6d4a-58bb-b44b-b2448848d0a3"
-  },
-  "status": "ready",
-  "recordCount": 46
-}, {
-  "selector": {
-    "taxonSelector": "Junonia coenia",
-    "wktString": "POLYGON ((-121.8408203870058 33.92899132423595, -121.8408203870058 36.21257814683064, -119.300537109375 35.9157474194997, -118.72070319950582 33.92899132423595, -121.8408203870058 33.92899132423595))",
-    "traitSelector": "",
-    "uuid": "f17df5e2-4da1-5e9b-8ed5-ba178956233c"
-  },
-  "status": "ready",
-  "recordCount": 41
-}]
+            "taxonSelector": "",
+            "wktString": "POLYGON ((-76.6900634765625 38.77978137804918, -76.640625 38.91240739487225, -77.19268798828125 39.34916646551957, -77.4810791015625 39.11301365149975, -77.32040405273436 39.052784883296624, -77.54150390625 38.85682013474361, -77.22152709960938 38.65870536210694, -77.19818115234375 38.62008939987629, -77.07046508789061 38.61257832462118, -76.89468383789062 38.649053322140226, -76.74774169921875 38.62116234642254, -76.74156188964844 38.561321083266414, -76.68113708496092 38.541720956040386, -76.6900634765625 38.77978137804918))",
+            "traitSelector": "",
+            "uuid": "653727f3-3da8-5062-b2f8-94948687afff",
+            "Title": "Invader Detectives DC",
+            "Description": "This query is for all biota in the DC metropolitan area and several surrounding counties. It will be filtered through a list removing native and naturalized taxa, to detect potential new invasive species.",
+            "URL": "",
+            "Training_materials": "",
+            "Contact": ""
+        },
+        "status": "ready",
+        "recordCount": 2800218
+    },
+{
+        "selector": {
+            "taxonSelector": "Fratercula arctica|Ardenna gravis|Puffinus puffinus|Morus bassanus|Lagenorhynchus acutus|Halichoerus grypus|Cystophora cristata|Eubalaena glacialis|Hyperoodon ampullatus|Lagenorhynchus albirostris|Alca torda",
+            "wktString": "GEOMETRYCOLLECTION(POLYGON ((-175.78125 32.54681317351514, -175.78125 66.51326044311185, -135.703125 61.938950426660604, -121.640625 52.908902047770255, -117.7734375 32.71, -175.78125 32.54681317351514)),POLYGON ((116.71874999999999 32.71, 130.78125 47.517200697839414, 137.109375 63.548552232036414, 150.46875 62.59334083012024, 165.9375 63.860035895395306, 175.78125 66.51326044311185, 175.78125 33.137551192346145, 116.71874999999999 32.71)))",
+            "traitSelector": "",
+            "uuid": "f8c0dbd2-ffe2-5ffd-ad0a-3065c4d14577",
+            "Title": "Atlantic seabirds and whales lost in the Pacific",
+            "Description": "Accelerated loss of sea ice in the Arctic is opening routes connecting the Atlantic and Pacific Oceans for longer periods each year. These changes may increase the ease and frequency with which marine birds and mammals move between the Pacific and Atlantic Ocean basins. Indeed, recent observations of birds and mammals suggest these movements have intensified recently. As the Pacific and Atlantic Oceans reconnect, we will face challenges to marine ecosystem conservation. This is also a great opportunity to examine the ecological and evolutionary consequences of these new migrations in real time. To understand these changes and implement effective conservation, we need to better model the rate of dispersal and the possible consequences. For that, we need data! You can help by watching out for, photographing and reporting these Atlantic species in the Pacific: \n\nBirds: Atlantic puffin, Great shearwater, Manx shearwater, Northern gannet, Razorbill. \nMammals: Atlantic white-sided dolphin, Grey seal, Hooded seal, North Atlantic right whale, Northern bottlenose whale, White-beaked dolphin.  \n\nSome of these animals may have closely related look-alikes. Don't be afraid to post them! The iNaturalist community can help, if you provide a few informative photos, and you can use a more general label like \"Seal\" or \"Puffin\" if you're not sure of the species.",
+            "URL": "https:\/\/www.sciencenews.org\/article\/arctic-passageways-let-species-mingle",
+            "Training_materials": "http:\/\/eol.org\/collections\/130563",
+            "Contact": "Sea McKeon"
+        },
+        "status": "ready",
+        "recordCount": 2715
+    },
+...
+]
 ```
 
 Select a single monitor by search parameters or uuid: [http://editors.eol.org/FreshData/monitors.php?uuid=653727f3-3da8-5062-b2f8-94948687afff](http://editors.eol.org/FreshData/monitors.php?uuid=653727f3-3da8-5062-b2f8-94948687afff)
@@ -185,29 +198,9 @@ sample response:
         "Training_materials": "",
         "Contact": ""
     },
-    {
-        "taxonSelector": "Aves|Insecta",
-        "wktString": "ENVELOPE(-72.147216796875,-69.949951171875,43.11702412135048,41.49212083968776)",
-        "traitSelector": "",
-        "uuid": "4efe58ff-56e4-56be-9050-cb87f3548459",
-        "Title": "",
-        "Description": "",
-        "URL": "",
-        "Training_materials": "",
-        "Contact": ""
-    },
-    {
-        "taxonSelector": "Aves|Insecta",
-        "wktString": "GEOMETRYCOLLECTION(POLYGON ((-72.147216796875 41.492120839687786, -72.147216796875 43.11702412135048, -69.949951171875 43.11702412135048, -69.949951171875 41.492120839687786, -72.147216796875 41.492120839687786)),POLYGON ((-96.064453125 28.22697003891834, -96.064453125 30.600093873550072, -92.373046875 30.600093873550072, -92.373046875 28.22697003891834, -96.064453125 28.22697003891834)))",
-        "traitSelector": "",
-        "uuid": "51e3251e-7b3a-50c1-8909-6cf9d3cfbf07",
-        "Title": "",
-        "Description": "",
-        "URL": "",
-        "Training_materials": "",
-        "Contact": ""
-    },
+
 ...
+]
 
 ```
 
