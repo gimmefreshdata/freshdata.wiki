@@ -1,24 +1,23 @@
-This page describes the Fresh Data web api used to search for occurrences, subscribe to notifications and list all active searches.
+This page describes the Fresh Data web api used to search for occurrences and create checklists. This api is used by prototypes available at http://effechecka.org and https://gimmefreshdata.github.io .  
 
 # /occurrences
 
-Retrieve a list of occurrences and associated properties that match specific criteria. 
+Returns up to 10 occurrences and associated properties that match specified criteria. For retrieving the full dataset, see # /occurrences.tsv endpoint.
 
  query param name | required | example | description
 --- | --- | --- | ---
-uuid | yes | ```4e072f4b-4275-5f8c-983d-5ef7d88e1568``` | a uuid version type 5 representing the occurrence criteria 
-taxonSelector | yes if uuid is missing | ```Aves|Insecta``` | pipe delimited list of latin taxon names of any rank
+uuid | yes if taxonSelector/wktString/traitSelector are missing | ```4e072f4b-4275-5f8c-983d-5ef7d88e1568``` | a uuid version type 5 representing the occurrence criteria 
+taxonSelector | yes if uuid is missing | ```Aves\|Insecta``` | pipe delimited list of latin taxon names of any rank
 wktString | yes if uuid is missing | ```POLYGON ((-72.1 41.4, -72.1 43.1, -69.9 43.1, -69.9 41.4, -72.1 41.4))``` | geospatial selection criteria expressed by a [well-known text](https://en.wikipedia.org/wiki/Well-known_text) (wkt) shape 
 traitSelector | no | ```source == idigbio string|eventDate < 2015 datetime``` | pipe delimited list of selection criteria such as eventDate and source with syntax ```[trait name] [operator] [value] [value type]```. 
 addedBefore | no | ```2016-01-01``` | include only occurrences that were first added to fresh data _before_ this [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date
 addedAfter | no | ```2015-01-02``` | include only occurrences that were first added to fresh data _after_ this [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date. 
-limit | yes | ```20``` | maximum amount of occurrences to be returned
 
 Example: 
 
 Get 2 occurrences of sharks and rays (Elasmobranchii) in the Gulf of Mexico: [/occurrences?limit=2&taxonSelector=Elasmobranchii&traitSelector=&wktString=POLYGON((-98.98681640625 21.207458730482653, -98.98681640625 30.41078179084589, -81.71630859375 30.41078179084589, -81.71630859375 21.207458730482653, -98.98681640625 21.207458730482653))](http://api.effechecka.org/occurrences?limit=2&taxonSelector=Elasmobranchii&traitSelector=&wktString=POLYGON((-98.98681640625 21.207458730482653, -98.98681640625 30.41078179084589, -81.71630859375 30.41078179084589, -81.71630859375 21.207458730482653, -98.98681640625 21.207458730482653)))
 
-or [/occurrences?limit=2&uuid=93ac6418-e1a7-5697-a117-fd8ef9453826](http://api.effechecka.org/occurrences?limit=2&uuid=93ac6418-e1a7-5697-a117-fd8ef9453826)
+or [http://api.effechecka.org/occurrences?limit=2&uuid=93ac6418-e1a7-5697-a117-fd8ef9453826](http://api.effechecka.org/occurrences?limit=2&uuid=93ac6418-e1a7-5697-a117-fd8ef9453826)
 
 sample response:
 ```json
@@ -50,9 +49,16 @@ sample response:
   }]
 }
 ```
+
 # /occurrences.tsv
 
-same as ```/occurrences```, only returns streaming tsv file instead of json. Query parameters is ```limit``` optional.
+same as ```/occurrences```, only returns streaming tsv file instead of json. Query parameters is ```limit``` optional. If the limit is omitted, all data is returned.
+
+Parameters include those for /occurrences and 
+
+query param name | required | example | description
+ --- | --- | --- | ---
+limit | no | 2 | limits the number of results. If the limit is not specified, all results are provided 
 
 Example:
 
@@ -88,6 +94,29 @@ occurrenceId
 "0001ba39-4ba4-4053-8ea5-1184ec7901c3"
 "0015eb87-59b4-4923-9de0-72dea27e0966"
 ```
+
+# /checklist
+
+Shows up to 20 checklist items (in order of decreasing occurrence frequency) and related properties for specified criteria. Please use /checklist.tsv for retrieving all checklist items.  
+
+ query param name | required | example | description
+--- | --- | --- | ---
+uuid | yes if taxonSelector/wktString/traitSelector are missing | ```4e072f4b-4275-5f8c-983d-5ef7d88e1568``` | a uuid version type 5 representing the occurrence criteria 
+taxonSelector | yes if uuid is missing | ```Aves\|Insecta``` | pipe delimited list of latin taxon names of any rank
+wktString | yes if uuid is missing | ```POLYGON ((-72.1 41.4, -72.1 43.1, -69.9 43.1, -69.9 41.4, -72.1 41.4))``` | geospatial selection criteria expressed by a [well-known text](https://en.wikipedia.org/wiki/Well-known_text) (wkt) shape 
+traitSelector | no | ```source == idigbio string|eventDate < 2015 datetime``` | pipe delimited list of selection criteria such as eventDate and source with syntax ```[trait name] [operator] [value] [value type]```. 
+
+# /checklist.tsv
+
+Retrieves all checklist items, in order of decreasing frequency of occurrence, that match specified criteria. If no results are available, a checklist can be requested by make a call to /checklist .
+
+Supported parameters are those of /checklist and :
+
+ query param name | required | example | description
+--- | --- | --- | ---
+limit | no | 2 | limits the number of returned checklist items. If no limit is provided all checklist items are returned.
+
+
 
 # http://editors.eol.org/FreshData/monitors.php
 
