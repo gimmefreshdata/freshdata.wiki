@@ -143,6 +143,19 @@ Supported parameters are those of /checklist and :
 limit | no | 2 | limits the number of returned checklist items. If no limit is provided all checklist items are returned.
 
 
+Example of first 5 most occurring big sharks in the Gulf of Mexico would be something like [/checklist.tsv?limit=5&taxonSelector=Elasmobranchii&traitSelector=bodyMass%20>%2010%20kg&wktString=POLYGON%20%28%28-97.822265625%2018.312810846425442%2C%20-97.822265625%2031.05293398570514%2C%20-80.595703125%2031.05293398570514%2C%20-80.595703125%2018.312810846425442%2C%20-97.822265625%2018.312810846425442%29%29](http://api.effechecka.org/checklist.tsv?limit=5&taxonSelector=Elasmobranchii&traitSelector=bodyMass%20>%2010%20kg&wktString=POLYGON%20%28%28-97.822265625%2018.312810846425442%2C%20-97.822265625%2031.05293398570514%2C%20-80.595703125%2031.05293398570514%2C%20-80.595703125%2018.312810846425442%2C%20-97.822265625%2018.312810846425442%29%29)
+
+Example response
+
+```tsv
+taxonName	taxonPath	recordCount
+Carcharhinus leucas (Müller & Henle, 1839)	Animalia|Chordata|Elasmobranchii|Carcharhiniformes|Carcharhinidae|Carcharhinus|leucas|Carcharhinus leucas (Müller & Henle, 1839)	10422
+Rhincodon typus Smith, 1828	Animalia|Chordata|Elasmobranchii|Orectolobiformes|Rhincodontidae|Rhincodon|typus|Rhincodon typus Smith, 1828	524
+Sphyrna tiburo (Linnaeus, 1758)	Animalia|Chordata|Elasmobranchii|Carcharhiniformes|Sphyrnidae|Sphyrna|tiburo|Sphyrna tiburo (Linnaeus, 1758)	367
+Carcharhinus falciformis (Müller & Henle, 1839)	Animalia|Chordata|Elasmobranchii|Carcharhiniformes|Carcharhinidae|Carcharhinus|falciformis|Carcharhinus falciformis (Müller & Henle, 1839)	277
+Carcharhinus longimanus (Poey, 1861)	Animalia|Chordata|Elasmobranchii|Carcharhiniformes|Carcharhinidae|Carcharhinus|longimanus|Carcharhinus longimanus (Poey, 1861)	257
+
+```
 
 # http://editors.eol.org/FreshData/monitors.php
 
