@@ -161,38 +161,3 @@ sample response:
 ]
 
 ```
-
-# /subscribe
-(subscribe is no longer supported as of June 2017)
-
-# /unsubscribe
-(subscribe is no longer supported as of June 2017)
-
-# /view
-
-Shows a web page with information related to the selected occurrence search. 
-
- query param name | required | example | description
---- | --- | --- | ---
-uuid | yes, overrides taxon, wkt and trait selectors
-taxonSelector | yes, only if uuid not present
-wktString | yes, only if uuid not present
-traitSelector | no
-addedBefore | no | ```2016-01-01``` | include only occurrences that were first added to fresh data _before_ this [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date
-addedAfter | no | ```2015-01-02``` | include only occurrences that were first added to fresh data _after_ this [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date. 
-
-Example:
-
-Displays a webpage for occurrences related to birds (Aves) and insects (Insecta) in and around the Boston Area. [/view?uuid=fde214ae-b44c-53df-8838-14d55bba8d4a](http://api.effechecka.org/view?uuid=fde214ae-b44c-53df-8838-14d55bba8d4a)
-
-# /notify
-Notifies relevant subscribers of a specific monitor if there is at least one occurrence record matching the criteria. 
-
-query param name | required | example | description
---- | --- | --- | ---
-uuid | yes, overrides taxon, wkt and trait selectors
-taxonSelector | yes, only if uuid not present
-wktString | yes, only if uuid not present
-traitSelector | no
-addedBefore | no | ```2016-01-01``` | include only occurrences that were first added to fresh data _before_ this [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date
-addedAfter | no | ```2015-01-02``` | include only occurrences that were first added to fresh data _after_ this [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date. 
