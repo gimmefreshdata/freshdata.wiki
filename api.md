@@ -6,9 +6,8 @@ Returns up to 10 occurrences and associated properties that match specified crit
 
  query param name | required | example | description
 --- | --- | --- | ---
-uuid | yes if taxonSelector/wktString/traitSelector are missing | ```4e072f4b-4275-5f8c-983d-5ef7d88e1568``` | a uuid version type 5 representing the occurrence criteria 
-taxonSelector | yes if uuid is missing | ```Aves\|Insecta``` | pipe delimited list of latin taxon names of any rank
-wktString | yes if uuid is missing | ```POLYGON ((-72.1 41.4, -72.1 43.1, -69.9 43.1, -69.9 41.4, -72.1 41.4))``` | geospatial selection criteria expressed by a [well-known text](https://en.wikipedia.org/wiki/Well-known_text) (wkt) shape 
+taxonSelector | no | ```Aves\|Insecta``` | pipe delimited list of latin taxon names of any rank
+wktString | no | ```POLYGON ((-72.1 41.4, -72.1 43.1, -69.9 43.1, -69.9 41.4, -72.1 41.4))``` | geospatial selection criteria expressed by a [well-known text](https://en.wikipedia.org/wiki/Well-known_text) (wkt) shape 
 traitSelector | no | ```source == idigbio string|eventDate < 2015 datetime``` | pipe delimited list of selection criteria such as eventDate and source with syntax ```[trait name] [operator] [value] [value type]```. 
 addedBefore | no | ```2016-01-01``` | include only occurrences that were first added to fresh data _before_ this [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date
 addedAfter | no | ```2015-01-02``` | include only occurrences that were first added to fresh data _after_ this [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date. 
@@ -16,8 +15,6 @@ addedAfter | no | ```2015-01-02``` | include only occurrences that were first ad
 Example: 
 
 Get up to 20 occurrences of sharks and rays (Elasmobranchii) in the Gulf of Mexico: [/occurrences?taxonSelector=Elasmobranchii&wktString=POLYGON%20%28%28-97.822265625%2018.312810846425442%2C%20-97.822265625%2031.05293398570514%2C%20-80.595703125%2031.05293398570514%2C%20-80.595703125%2018.312810846425442%2C%20-97.822265625%2018.312810846425442%29%29](http://api.effechecka.org/occurrences?taxonSelector=Elasmobranchii&wktString=POLYGON%20%28%28-97.822265625%2018.312810846425442%2C%20-97.822265625%2031.05293398570514%2C%20-80.595703125%2031.05293398570514%2C%20-80.595703125%2018.312810846425442%2C%20-97.822265625%2018.312810846425442%29%29)
-
-or [http://api.effechecka.org/occurrences?uuid=93ac6418-e1a7-5697-a117-fd8ef9453826](http://api.effechecka.org/occurrences?uuid=93ac6418-e1a7-5697-a117-fd8ef9453826)
 
 sample response:
 ```json
@@ -62,7 +59,8 @@ limit | no | 2 | limits the number of results. If the limit is not specified, al
 
 Example:
 
-Get 2 occurrences of sharks and rays (Elasmobranchii) in the Gulf of Mexico: [/occurrences.tsv?limit=2&uuid=93ac6418-e1a7-5697-a117-fd8ef9453826](http://api.effechecka.org/occurrences.tsv?limit=2&uuid=93ac6418-e1a7-5697-a117-fd8ef9453826)
+Get 2 occurrences of sharks and rays (Elasmobranchii) in the Gulf of Mexico: [/occurrences.tsv?limit=2&taxonSelector=Elasmobranchii&wktString=POLYGON%20%28%28-97.822265625%2018.312810846425442%2C%20-97.822265625%2031.05293398570514%2C%20-80.595703125%2031.05293398570514%2C%20-80.595703125%2018.312810846425442%2C%20-97.822265625%2018.312810846425442%29%29](http://api.effechecka.org/occurrences?taxonSelector=Elasmobranchii&wktString=POLYGON%20%28%28-97.822265625%2018.312810846425442%2C%20-97.822265625%2031.05293398570514%2C%20-80.595703125%2031.05293398570514%2C%20-80.595703125%2018.312810846425442%2C%20-97.822265625%2018.312810846425442%29%29)
+
 
 sample response:
 
@@ -101,9 +99,8 @@ Shows up to 20 checklist items (in order of decreasing occurrence frequency) and
 
  query param name | required | example | description
 --- | --- | --- | ---
-uuid | yes if taxonSelector/wktString/traitSelector are missing | ```4e072f4b-4275-5f8c-983d-5ef7d88e1568``` | a uuid version type 5 representing the occurrence criteria 
-taxonSelector | yes if uuid is missing | ```Aves\|Insecta``` | pipe delimited list of latin taxon names of any rank
-wktString | yes if uuid is missing | ```POLYGON ((-72.1 41.4, -72.1 43.1, -69.9 43.1, -69.9 41.4, -72.1 41.4))``` | geospatial selection criteria expressed by a [well-known text](https://en.wikipedia.org/wiki/Well-known_text) (wkt) shape 
+taxonSelector | yes | ```Aves\|Insecta``` | pipe delimited list of latin taxon names of any rank
+wktString | yes | ```POLYGON ((-72.1 41.4, -72.1 43.1, -69.9 43.1, -69.9 41.4, -72.1 41.4))``` | geospatial selection criteria expressed by a [well-known text](https://en.wikipedia.org/wiki/Well-known_text) (wkt) shape 
 traitSelector | no | ```source == idigbio string|eventDate < 2015 datetime``` | pipe delimited list of selection criteria such as eventDate and source with syntax ```[trait name] [operator] [value] [value type]```. 
 
 Example of big sharks in the Gulf of Mexico would be something like [/checklist?taxonSelector=Elasmobranchii&traitSelector=bodyMass%20>%2010%20kg&wktString=POLYGON%20%28%28-97.822265625%2018.312810846425442%2C%20-97.822265625%2031.05293398570514%2C%20-80.595703125%2031.05293398570514%2C%20-80.595703125%2018.312810846425442%2C%20-97.822265625%2018.312810846425442%29%29](http://api.effechecka.org/checklist?taxonSelector=Elasmobranchii&traitSelector=bodyMass%20>%2010%20kg&wktString=POLYGON%20%28%28-97.822265625%2018.312810846425442%2C%20-97.822265625%2031.05293398570514%2C%20-80.595703125%2031.05293398570514%2C%20-80.595703125%2018.312810846425442%2C%20-97.822265625%2018.312810846425442%29%29)
