@@ -95,7 +95,7 @@ F421BFB4-9FB2-4149-A5FE-A5126288559E	93ac6418-e1a7-5697-a117-fd8ef9453826
 
 # /checklist
 
-Shows up to 20 checklist items (in order of decreasing occurrence frequency) and related properties for specified criteria. Please use [[api#checklist.tsv]] for retrieving all checklist items.  
+Shows up to 20 checklist items (in order of decreasing occurrence frequency) and related properties for specified criteria. Please use [[/checklist.tsv|api#checklist.tsv]] for retrieving all checklist items.  
 
  query param name | required | example | description
 --- | --- | --- | ---
