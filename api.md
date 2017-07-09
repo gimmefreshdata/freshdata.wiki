@@ -2,13 +2,13 @@ This page describes the Fresh Data web api used to search for occurrences and cr
 
 # /occurrences
 
-Returns up to 10 occurrences and associated properties that match specified criteria. For retrieving the full dataset, see # /occurrences.tsv endpoint.
+Returns up to 10 occurrences and associated properties that match specified criteria. For retrieving the full dataset, see [[occurrences.tsv|api#occurrences.tsv]] endpoint.
 
  query param name | required | example | description
 --- | --- | --- | ---
 taxonSelector | no | ```Aves\|Insecta``` | pipe delimited list of latin taxon names of any rank
 wktString | no | ```POLYGON ((-72.1 41.4, -72.1 43.1, -69.9 43.1, -69.9 41.4, -72.1 41.4))``` | geospatial selection criteria expressed by a [well-known text](https://en.wikipedia.org/wiki/Well-known_text) (wkt) shape 
-traitSelector | no | ```source == idigbio string|eventDate < 2015 datetime``` | pipe delimited list of selection criteria such as eventDate and source with syntax ```[trait name] [operator] [value] [value type]```. 
+traitSelector | no | ```source == idigbio string\|eventDate < 2015 datetime``` | pipe delimited list of selection criteria such as eventDate and source with syntax ```[trait name] [operator] [value] [value type]```. 
 addedBefore | no | ```2016-01-01``` | include only occurrences that were first added to fresh data _before_ this [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date
 addedAfter | no | ```2015-01-02``` | include only occurrences that were first added to fresh data _after_ this [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date. 
 
@@ -101,7 +101,7 @@ Shows up to 20 checklist items (in order of decreasing occurrence frequency) and
 --- | --- | --- | ---
 taxonSelector | yes | ```Aves\|Insecta``` | pipe delimited list of latin taxon names of any rank
 wktString | yes | ```POLYGON ((-72.1 41.4, -72.1 43.1, -69.9 43.1, -69.9 41.4, -72.1 41.4))``` | geospatial selection criteria expressed by a [well-known text](https://en.wikipedia.org/wiki/Well-known_text) (wkt) shape 
-traitSelector | no | ```source == idigbio string|eventDate < 2015 datetime``` | pipe delimited list of selection criteria such as eventDate and source with syntax ```[trait name] [operator] [value] [value type]```. 
+traitSelector | no | ```source == idigbio string\|eventDate < 2015 datetime``` | pipe delimited list of selection criteria such as eventDate and source with syntax ```[trait name] [operator] [value] [value type]```. 
 
 Example of big sharks in the Gulf of Mexico would be something like [/checklist?taxonSelector=Elasmobranchii&traitSelector=bodyMass%20>%2010%20kg&wktString=POLYGON%20%28%28-97.822265625%2018.312810846425442%2C%20-97.822265625%2031.05293398570514%2C%20-80.595703125%2031.05293398570514%2C%20-80.595703125%2018.312810846425442%2C%20-97.822265625%2018.312810846425442%29%29](http://api.effechecka.org/checklist?taxonSelector=Elasmobranchii&traitSelector=bodyMass%20>%2010%20kg&wktString=POLYGON%20%28%28-97.822265625%2018.312810846425442%2C%20-97.822265625%2031.05293398570514%2C%20-80.595703125%2031.05293398570514%2C%20-80.595703125%2018.312810846425442%2C%20-97.822265625%2018.312810846425442%29%29)
 
