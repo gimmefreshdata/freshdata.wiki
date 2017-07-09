@@ -1,12 +1,12 @@
 This page describes the Fresh Data web api used to search for occurrences and create checklists. This api is used by prototypes available at http://effechecka.org and https://gimmefreshdata.github.io .  
 
-# table of contents
+# endpoints
 * [/occurrences](#occurrences)
-   * [/occurrences.tsv](#occurrencestsv)
-   * [/monitoredOccurrences.tsv](#monitoredoccurrencestsv)
-   * [/checklist](#checklist)
-   * [/checklist.tsv](#checklisttsv)
-   * [/monitors.php](#httpeditorseolorgfreshdatamonitorsphp)
+* [/occurrences.tsv](#occurrencestsv)
+* [/monitoredOccurrences.tsv](#monitoredoccurrencestsv)
+* [/checklist](#checklist)
+* [/checklist.tsv](#checklisttsv)
+* [/monitors.php](#httpeditorseolorgfreshdatamonitorsphp)
 
 # /occurrences
 
