@@ -239,3 +239,11 @@ sample response:
 ```
 
 # selector uuid
+
+Selector UUIDs are algorithmically derived from selectors (e.g. taxonSelector, wktString, traitSelector) using UUIDv5 (see https://github.com/effechecka/effechecka-selector for more information). After initially requesting and processing a checklist or occurrences using explicit selectors, a selector uuid may be used to fetch associated checklist or occurrences. On requesting a checklist or occurrences with a uuid has no associated lists, an error code 400 ("Bad Request") will be provided. 
+
+Selected UUIDs are used because they provide a fixed length, unique identifier for a specific query. Also, the uuids can be re-calculated as long as you know the associated selectors (see https://github.com/effechecka/effechecka-selector). This means that you have a decentralized mechanism to issue an unique identifier for a selectors. 
+
+Internally, the uuids are used to efficiently store and lookup data associated with checklists and occurrences.  
+
+
