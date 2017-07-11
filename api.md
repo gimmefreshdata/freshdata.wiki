@@ -9,7 +9,7 @@ This page describes the Fresh Data web api used to search for occurrences and cr
 
 On requesting a new checklist or occurrences using this api, a flock of hamsters* go out and search billions of records to collect your results. This takes a while, especially when the hamsters are busy. 
 
-This is why the user is presented with the http response status 102 ("Processing") on first receiving a request to build a specific checklist or occurrence list. Once a checklist/occurrence list have been processed and is known to the system, a http response status 200 ("OK") is returned for the same api request along with the requested results. 
+This is why the user is presented with the http response status 102 ("Processing") on first receiving a request to build a specific checklist or occurrence list. Once a checklist/occurrence list has been processed and is known to the system, a http response status 200 ("OK") is returned for the same api request along with the requested results. 
 
 The api user is responsible for checking the availability of the results by checking the result codes of the various api methods. 
 
