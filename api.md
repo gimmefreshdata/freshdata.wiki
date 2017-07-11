@@ -255,6 +255,3 @@ After initially requesting and processing a checklist or occurrences using expli
 Selector uuids are used because they provide a fixed length, unique identifier for a specific query (or selectors). Also, the uuids can be re-calculated as long as you know the associated selectors (see https://github.com/effechecka/effechecka-selector). This means that you have a decentralized mechanism to issue an unique identifier for selectors. 
 
 Internally, the uuids are used to efficiently store and lookup data associated with checklists and occurrences.  
-
-# error codes
-
