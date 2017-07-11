@@ -28,7 +28,7 @@ sample response:
 ```json
 {
   "selector": {
-    "uuid": "f4187ef2-ffee-5a96-a7cb-3b9544443cca",
+    "uuid": "4cb65bc7-6e8e-5fdf-933f-6b2aca084939",
     "taxonSelector": "Elasmobranchii",
     "wktString": "POLYGON((-98.98681640625 21.207458730482653, -98.98681640625 30.41078179084589, -81.71630859375 30.41078179084589, -81.71630859375 21.207458730482653, -98.98681640625 21.207458730482653))",
     "traitSelector": ""
@@ -68,7 +68,7 @@ limit | no | 2 | limits the number of results. If the limit is not specified, al
 
 Example:
 
-Get 2 occurrences of sharks and rays (Elasmobranchii) in the Gulf of Mexico: [/occurrences.tsv?limit=2&taxonSelector=Elasmobranchii&wktString=POLYGON%20%28%28-97.822265625%2018.312810846425442%2C%20-97.822265625%2031.05293398570514%2C%20-80.595703125%2031.05293398570514%2C%20-80.595703125%2018.312810846425442%2C%20-97.822265625%2018.312810846425442%29%29](http://api.effechecka.org/occurrences.tsv?taxonSelector=Elasmobranchii&wktString=POLYGON%20%28%28-97.822265625%2018.312810846425442%2C%20-97.822265625%2031.05293398570514%2C%20-80.595703125%2031.05293398570514%2C%20-80.595703125%2018.312810846425442%2C%20-97.822265625%2018.312810846425442%29%29), or [/occurrence.tsv?uuid=4cb65bc7-6e8e-5fdf-933f-6b2aca084939](http://api.effechecka.org/occurrence.tsv?uuid=4cb65bc7-6e8e-5fdf-933f-6b2aca084939).
+Get 2 occurrences of sharks and rays (Elasmobranchii) in the Gulf of Mexico: [/occurrences.tsv?limit=2&taxonSelector=Elasmobranchii&wktString=POLYGON%20%28%28-97.822265625%2018.312810846425442%2C%20-97.822265625%2031.05293398570514%2C%20-80.595703125%2031.05293398570514%2C%20-80.595703125%2018.312810846425442%2C%20-97.822265625%2018.312810846425442%29%29](http://api.effechecka.org/occurrences.tsv?taxonSelector=Elasmobranchii&wktString=POLYGON%20%28%28-97.822265625%2018.312810846425442%2C%20-97.822265625%2031.05293398570514%2C%20-80.595703125%2031.05293398570514%2C%20-80.595703125%2018.312810846425442%2C%20-97.822265625%2018.312810846425442%29%29), or [/occurrences.tsv?uuid=4cb65bc7-6e8e-5fdf-933f-6b2aca084939](http://api.effechecka.org/occurrences.tsv?uuid=4cb65bc7-6e8e-5fdf-933f-6b2aca084939).
 
 
 sample response:
