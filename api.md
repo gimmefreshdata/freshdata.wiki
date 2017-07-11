@@ -13,7 +13,7 @@ This is why the user is presented with the http response status 102 ("Processing
 
 The api user is responsible for checking the availability of the results by checking the result codes of the various api methods. 
 
-(*) The hamsters are currently housed at the Advanced Computing and Information Systems Laboratory at the University of Florida, Gainesville. Please visit https://acis.ufl.edu and http://guoda.bio for more information.
+(*) The hamsters are currently housed at the Advanced Computing and Information Systems Laboratory at the University of Florida, Gainesville. Please visit http://acis.ufl.edu and http://guoda.bio for more information.
  
 # /occurrences
 
