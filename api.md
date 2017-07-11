@@ -7,6 +7,14 @@ This page describes the Fresh Data web api used to search for occurrences and cr
 * [/checklist.tsv](#checklisttsv)
 * [/monitors.php](#httpeditorseolorgfreshdatamonitorsphp)
 
+On requesting a new checklist or occurrences using this api, a flock of hamsters* go out and search billions of records to collect your results. This takes a while, especially when the hamsters are busy. 
+
+This is why the user is presented with the http response status 102 ("Processing") on first receiving a request to build a specific checklist or occurrence list. Once a checklist/occurrence list have been processed and is known to the system, a http response status 200 ("OK") is returned for the some api request along with the requested results. 
+
+The api user is responsible for checking the availability of the results by checking the result codes of the various api methods. 
+
+(*) The hamsters are currently housed at the Advanced Computing and Information Systems Laboratory at the University of Florida, Gainesville. Please visit https://acis.ufl.edu and http://guoda.bio for more information.
+ 
 # /occurrences
 
 Returns up to 10 occurrences and associated properties that match specified criteria. For retrieving the full dataset, see [[occurrences.tsv|api#occurrences.tsv]] endpoint.
@@ -242,10 +250,11 @@ sample response:
 
 Selector uuids are algorithmically derived from selectors (e.g. taxonSelector, wktString, traitSelector) using uuidv5 (see https://github.com/effechecka/effechecka-selector for more information). 
 
-After initially requesting and processing a checklist or occurrences using explicit selectors, a selector uuid may be used to fetch associated checklist or occurrences. On requesting a checklist or occurrences with a uuid has no associated lists, an error code 400 ("Bad Request") will be provided. 
+After initially requesting and processing a checklist or occurrences using explicit selectors, a selector uuid may be used to fetch associated checklist or occurrences. On requesting a checklist or occurrences with a uuid that has no associated lists, an error code 400 ("Bad Request") will be provided. 
 
-Selected uuids are used because they provide a fixed length, unique identifier for a specific query. Also, the uuids can be re-calculated as long as you know the associated selectors (see https://github.com/effechecka/effechecka-selector). This means that you have a decentralized mechanism to issue an unique identifier for a selectors. 
+Selector uuids are used because they provide a fixed length, unique identifier for a specific query (or selectors). Also, the uuids can be re-calculated as long as you know the associated selectors (see https://github.com/effechecka/effechecka-selector). This means that you have a decentralized mechanism to issue an unique identifier for selectors. 
 
 Internally, the uuids are used to efficiently store and lookup data associated with checklists and occurrences.  
 
+# error codes
 
