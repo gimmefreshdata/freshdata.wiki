@@ -16,13 +16,13 @@ Returns up to 10 occurrences and associated properties that match specified crit
 taxonSelector | yes, if no uuid is provided | ```Aves\|Insecta``` | pipe delimited list of latin taxon names of any rank
 wktString | yes, if no uuid is provided | ```POLYGON ((-72.1 41.4, -72.1 43.1, -69.9 43.1, -69.9 41.4, -72.1 41.4))``` | geospatial selection criteria expressed by a [well-known text](https://en.wikipedia.org/wiki/Well-known_text) (wkt) shape 
 traitSelector | yes, if no uuid is provided | ```source == idigbio string\|eventDate < 2015 datetime``` | pipe delimited list of selection criteria such as eventDate and source with syntax ```[trait name] [operator] [value] [value type]```. 
-uuid | yes, if no selectors are provided | f4187ef2-ffee-5a96-a7cb-3b9544443cca | see [[api#selector uuid]]
+uuid | yes, if no selectors are provided | 4cb65bc7-6e8e-5fdf-933f-6b2aca084939 | see [[api#selector uuid]]
 addedBefore | no | ```2016-01-01``` | include only occurrences that were first added to fresh data _before_ this [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date
 addedAfter | no | ```2015-01-02``` | include only occurrences that were first added to fresh data _after_ this [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date. 
 
 Example: 
 
-Get up to 20 occurrences of sharks and rays (Elasmobranchii) in the Gulf of Mexico: [/occurrences?taxonSelector=Elasmobranchii&wktString=POLYGON%20%28%28-97.822265625%2018.312810846425442%2C%20-97.822265625%2031.05293398570514%2C%20-80.595703125%2031.05293398570514%2C%20-80.595703125%2018.312810846425442%2C%20-97.822265625%2018.312810846425442%29%29](http://api.effechecka.org/occurrences?taxonSelector=Elasmobranchii&wktString=POLYGON%20%28%28-97.822265625%2018.312810846425442%2C%20-97.822265625%2031.05293398570514%2C%20-80.595703125%2031.05293398570514%2C%20-80.595703125%2018.312810846425442%2C%20-97.822265625%2018.312810846425442%29%29), or [/occurrences?uuid=f4187ef2-ffee-5a96-a7cb-3b9544443cca](http://api.effechecka.org/occurrences?uuid=f4187ef2-ffee-5a96-a7cb-3b9544443cca).
+Get up to 20 occurrences of sharks and rays (Elasmobranchii) in the Gulf of Mexico: [/occurrences?taxonSelector=Elasmobranchii&wktString=POLYGON%20%28%28-97.822265625%2018.312810846425442%2C%20-97.822265625%2031.05293398570514%2C%20-80.595703125%2031.05293398570514%2C%20-80.595703125%2018.312810846425442%2C%20-97.822265625%2018.312810846425442%29%29](http://api.effechecka.org/occurrences?taxonSelector=Elasmobranchii&wktString=POLYGON%20%28%28-97.822265625%2018.312810846425442%2C%20-97.822265625%2031.05293398570514%2C%20-80.595703125%2031.05293398570514%2C%20-80.595703125%2018.312810846425442%2C%20-97.822265625%2018.312810846425442%29%29), or [/occurrences?uuid=4cb65bc7-6e8e-5fdf-933f-6b2aca084939](http://api.effechecka.org/occurrences?uuid=4cb65bc7-6e8e-5fdf-933f-6b2aca084939).
 
 sample response:
 ```json
@@ -68,7 +68,7 @@ limit | no | 2 | limits the number of results. If the limit is not specified, al
 
 Example:
 
-Get 2 occurrences of sharks and rays (Elasmobranchii) in the Gulf of Mexico: [/occurrences.tsv?limit=2&taxonSelector=Elasmobranchii&wktString=POLYGON%20%28%28-97.822265625%2018.312810846425442%2C%20-97.822265625%2031.05293398570514%2C%20-80.595703125%2031.05293398570514%2C%20-80.595703125%2018.312810846425442%2C%20-97.822265625%2018.312810846425442%29%29](http://api.effechecka.org/occurrences.tsv?taxonSelector=Elasmobranchii&wktString=POLYGON%20%28%28-97.822265625%2018.312810846425442%2C%20-97.822265625%2031.05293398570514%2C%20-80.595703125%2031.05293398570514%2C%20-80.595703125%2018.312810846425442%2C%20-97.822265625%2018.312810846425442%29%29), or [/occurrence.tsv?uuid=f4187ef2-ffee-5a96-a7cb-3b9544443cca](http://api.effechecka.org/occurrence.tsv?uuid=f4187ef2-ffee-5a96-a7cb-3b9544443cca).
+Get 2 occurrences of sharks and rays (Elasmobranchii) in the Gulf of Mexico: [/occurrences.tsv?limit=2&taxonSelector=Elasmobranchii&wktString=POLYGON%20%28%28-97.822265625%2018.312810846425442%2C%20-97.822265625%2031.05293398570514%2C%20-80.595703125%2031.05293398570514%2C%20-80.595703125%2018.312810846425442%2C%20-97.822265625%2018.312810846425442%29%29](http://api.effechecka.org/occurrences.tsv?taxonSelector=Elasmobranchii&wktString=POLYGON%20%28%28-97.822265625%2018.312810846425442%2C%20-97.822265625%2031.05293398570514%2C%20-80.595703125%2031.05293398570514%2C%20-80.595703125%2018.312810846425442%2C%20-97.822265625%2018.312810846425442%29%29), or [/occurrence.tsv?uuid=4cb65bc7-6e8e-5fdf-933f-6b2aca084939](http://api.effechecka.org/occurrence.tsv?uuid=4cb65bc7-6e8e-5fdf-933f-6b2aca084939).
 
 
 sample response:
