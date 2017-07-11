@@ -17,7 +17,7 @@ The api user is responsible for checking the availability of the results by chec
  
 # /occurrences
 
-Returns up to 20 occurrences and associated properties that match specified criteria. For retrieving the full dataset, see [[occurrences.tsv|api#occurrences.tsv]] endpoint.
+Returns up to 20 occurrences and associated properties that match specified criteria. For retrieving the full dataset, see [[occurrences.tsv|api#occurrencestsv]] endpoint.
 
  query param name | required | example | description
 --- | --- | --- | ---
