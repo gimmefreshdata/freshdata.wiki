@@ -79,7 +79,7 @@ To support large selectors (see https://github.com/gimmefreshdata/freshdata/issu
 Example request:
 
 ```sh
-curl -H "Content-Type: application/json" -X POST -d '{"selector":{"taxonSelector":"Elasmobranchii","wktString":"POLYGON((-98.98681640625 21.207458730482653, -98.98681640625 30.41078179084589, -81.71630859375 30.41078179084589, -81.71630859375 21.207458730482653, -98.98681640625 21.207458730482653))","traitSelector":""}}' http://api.effechecka.org/occurrences
+curl -H "Content-Type: application/json" -X POST -d '{"selector":{"taxonSelector":"Elasmobranchii","wktString":"POLYGON ((-98.98681640625 21.207458730482653, -98.98681640625 30.41078179084589, -81.71630859375 30.41078179084589, -81.71630859375 21.207458730482653, -98.98681640625 21.207458730482653))","traitSelector":""}}' http://api.effechecka.org/occurrences
 ```
 
 Example response (truncated for clarity):
