@@ -1,12 +1,10 @@
 This page describes the Fresh Data web api used to search for occurrences and create checklists. This api is used by prototypes available at http://effechecka.org and https://gimmefreshdata.github.io .
 
-* [GET /occurrences](#getoccurrences)
-* [POST /occurrences](#postoccurrences)
-* [GET /occurrences.tsv](#getoccurrencestsv)
-* [GET /monitoredOccurrences.tsv](#getmonitoredoccurrencestsv)
-* [GET /checklist](#getchecklist)
-* [POST /checklist](#postchecklist)
-* [GET /checklist.tsv](#getchecklisttsv)
+* [GET](#get-occurrences) [POST /occurrences](#post-occurrences)
+* [GET /occurrences.tsv](#get-occurrencestsv)
+* [GET /monitoredOccurrences.tsv](#get-monitoredoccurrencestsv)
+* [GET](#get-checklist) [POST /checklist](#post-checklist)
+* [GET /checklist.tsv](#get-checklisttsv)
 * [GET /monitors.php](#httpeditorseolorgfreshdatamonitorsphp)
 
 On requesting a new checklist or occurrences using this api, a flock of [hamsters (Cricetinae)](http://eol.org/pages/2848590/overview)* go out and search hundreds of millions of records to collect your results. This takes a while, especially when the hamsters are busy. 
