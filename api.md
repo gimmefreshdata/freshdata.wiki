@@ -1,11 +1,13 @@
-This page describes the Fresh Data web api used to search for occurrences and create checklists. This api is used by prototypes available at http://effechecka.org and https://gimmefreshdata.github.io .  
+This page describes the Fresh Data web api used to search for occurrences and create checklists. This api is used by prototypes available at http://effechecka.org and https://gimmefreshdata.github.io .
 
-* [/occurrences](#occurrences)
-* [/occurrences.tsv](#occurrencestsv)
-* [/monitoredOccurrences.tsv](#monitoredoccurrencestsv)
-* [/checklist](#checklist)
-* [/checklist.tsv](#checklisttsv)
-* [/monitors.php](#httpeditorseolorgfreshdatamonitorsphp)
+* [GET /occurrences](#getoccurrences)
+* [POST /occurrences](#postoccurrences)
+* [GET /occurrences.tsv](#getoccurrencestsv)
+* [GET /monitoredOccurrences.tsv](#getmonitoredoccurrencestsv)
+* [GET /checklist](#getchecklist)
+* [POST /checklist](#postchecklist)
+* [GET /checklist.tsv](#getchecklisttsv)
+* [GET /monitors.php](#httpeditorseolorgfreshdatamonitorsphp)
 
 On requesting a new checklist or occurrences using this api, a flock of [hamsters (Cricetinae)](http://eol.org/pages/2848590/overview)* go out and search hundreds of millions of records to collect your results. This takes a while, especially when the hamsters are busy. 
 
@@ -16,7 +18,7 @@ The api user is responsible for checking the availability of the results by chec
 (*) The hamsters are currently housed at the Advanced Computing and Information Systems Laboratory at the University of Florida, Gainesville. Please visit http://acis.ufl.edu and http://guoda.bio for more information.
  
 # /occurrences
-
+## GET /occurrences
 Returns up to 20 occurrences and associated properties that match specified criteria. For retrieving the full dataset, see [[occurrences.tsv|api#occurrencestsv]] endpoint.
 
  query param name | required | example | description
@@ -63,9 +65,32 @@ sample response:
   }]
 }
 ```
+## POST /occurrences
+To support large selectors (see https://github.com/gimmefreshdata/freshdata/issues/76), you can also use the http://api.effechecka.org/occurrences endpoint to POST a json like:
+
+```json
+{
+  "selector": {
+    "taxonSelector": "Elasmobranchii",
+    "wktString": "POLYGON((-98.98681640625 21.207458730482653, -98.98681640625 30.41078179084589, -81.71630859375 30.41078179084589, -81.71630859375 21.207458730482653, -98.98681640625 21.207458730482653))",
+    "traitSelector": ""
+  }
+}
+```
+
+Example request:
+
+```sh
+curl -H "Content-Type: application/json" -X POST -d '{"selector":{"taxonSelector":"Elasmobranchii","wktString":"POLYGON((-98.98681640625 21.207458730482653, -98.98681640625 30.41078179084589, -81.71630859375 30.41078179084589, -81.71630859375 21.207458730482653, -98.98681640625 21.207458730482653))","traitSelector":""}}' http://api.effechecka.org/occurrences
+```
+
+Example response:
+
+
+
 
 # /occurrences.tsv
-
+## GET /occurrences.tsv
 same as ```/occurrences```, only returns streaming tsv file instead of json. Query parameters is ```limit``` optional. If the limit is omitted, all data is returned.
 
 Parameters include those for /occurrences and 
@@ -88,6 +113,7 @@ Carcharhinidae Carcharhinus perezi	||Elasmobranchii|Carchariniformes|Carcharhini
 ```
 
 # /monitoredOccurrences.tsv
+## GET /monitoredOccurrences.tsv
 
 Returns the list of occurrence ids for specified source that has at least one monitor associated with it.
 
@@ -111,8 +137,8 @@ F421BFB4-9FB2-4149-A5FE-A5126288559E	93ac6418-e1a7-5697-a117-fd8ef9453826
 ```
 
 # /checklist
-
-Shows up to 20 checklist items (in order of decreasing occurrence frequency) and related properties for specified criteria. Please use [[/checklist.tsv|api#checklist.tsv]] for retrieving all checklist items.  
+## GET /checklist 
+Shows up to 20 checklist items (in order of decreasing occurrence frequency) and related properties for specified criteria. Please use [[/checklist.tsv|api#checklist.tsv]] for retrieving all checklist items.
 
  query param name | required | example | description
 --- | --- | --- | ---
@@ -147,8 +173,52 @@ Example response:
 }
 ```
 
+## POST /checklist
+To support large selectors (see https://github.com/gimmefreshdata/freshdata/issues/76), you can also use the http://api.effechecka.org/checklist endpoint to POST a json like:
+
+```json 
+{
+  "selector": {
+    "taxonSelector": "Aves|Insecta",
+    "wktString": "POLYGON ((-72.147216796875 41.492120839687786, -72.147216796875 43.11702412135048, -69.949951171875 43.11702412135048, -69.949951171875 41.492120839687786, -72.147216796875 41.492120839687786))",
+    "traitSelector": ""
+  }
+}
+```
+
+Example request:
+
+```sh
+curl -H "Content-Type: application/json" -X POST -d '{"selector":{"uuid":"fde214ae-b44c-53df-8838-14d55bba8d4a","taxonSelector":"Aves|Insecta","wktString":"POLYGON ((-72.147216796875 41.492120839687786, -72.147216796875 43.11702412135048, -69.949951171875 43.11702412135048, -69.949951171875 41.492120839687786, -72.147216796875 41.492120839687786))","traitSelector":""}}' http://api.effechecka.org/checklist 
+```
+
+Example response:
+
+```json
+{
+  "selector": {
+    "uuid": "fde214ae-b44c-53df-8838-14d55bba8d4a",
+    "taxonSelector": "Aves|Insecta",
+    "wktString": "POLYGON ((-72.147216796875 41.492120839687786, -72.147216796875 43.11702412135048, -69.949951171875 43.11702412135048, -69.949951171875 41.492120839687786, -72.147216796875 41.492120839687786))",
+    "traitSelector": ""
+  },
+  "status": "ready",
+  "items": [
+    {
+      "taxon": "Animalia|Chordata|Aves|Passeriformes|Paridae|Poecile|atricapillus|Poecile atricapillus (Linnaeus, 1766)",
+      "recordcount": 285403
+    },
+    {
+      "taxon": "Animalia|Chordata|Aves|Passeriformes|Turdidae|Turdus|migratorius|Turdus migratorius Linnaeus, 1766",
+      "recordcount": 257860
+    }
+  ]
+}
+
+```
 
 # /checklist.tsv
+## GET /checklist.tsv
 
 Retrieves all checklist items, in order of decreasing frequency of occurrence, that match specified criteria. If no results are available, a checklist can be requested by make a call to /checklist .
 
