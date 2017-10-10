@@ -82,8 +82,40 @@ Example request:
 curl -H "Content-Type: application/json" -X POST -d '{"selector":{"taxonSelector":"Elasmobranchii","wktString":"POLYGON((-98.98681640625 21.207458730482653, -98.98681640625 30.41078179084589, -81.71630859375 30.41078179084589, -81.71630859375 21.207458730482653, -98.98681640625 21.207458730482653))","traitSelector":""}}' http://api.effechecka.org/occurrences
 ```
 
-Example response:
-
+Example response (truncated for clarity):
+```json
+{
+  "selector": {
+    "uuid": "93ac6418-e1a7-5697-a117-fd8ef9453826",
+    "taxonSelector": "Elasmobranchii",
+    "wktString": "POLYGON ((-98.98681640625 21.207458730482653, -98.98681640625 30.41078179084589, -81.71630859375 30.41078179084589, -81.71630859375 21.207458730482653, -98.98681640625 21.207458730482653))",
+    "traitSelector": ""
+  },
+  "status": "ready",
+  "items": [
+    {
+      "source": "gbif",
+      "lng": -85.38392,
+      "added": 1434412800000,
+      "id": "656231AB-3D52-49CE-817B-209006D9C640",
+      "taxon": "Animalia|Chordata|Elasmobranchii|Carcharhiniformes|Sphyrnidae|Sphyrna|tiburo|Sphyrna tiburo (Linnaeus, 1758)",
+      "end": 643334400000,
+      "start": 643334400000,
+      "lat": 29.87833
+    },
+    {
+      "source": "gbif",
+      "lng": -95.32583,
+      "added": 1434412800000,
+      "id": "urn:catalog:TCWC:Ichthyology:5826.01",
+      "taxon": "Animalia|Chordata|Elasmobranchii|Rajiformes|Myliobatidae|Rhinoptera|bonasus|Rhinoptera bonasus (Mitchill, 1815)",
+      "end": 301449600000,
+      "start": 301449600000,
+      "lat": 28.87611
+    }
+  ]
+}
+```
 
 
 
