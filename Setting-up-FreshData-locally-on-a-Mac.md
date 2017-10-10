@@ -1,3 +1,5 @@
+(this page is outdated: among other things, cassandra and kafka are no longer used. Oct 2017)
+
 Setting-up FreshData locally on a Mac OS X (Yosemite ver 10.10.5)
 
 Purpose of which is to understand how the different applications are used, connected and installed locally on a Mac.
