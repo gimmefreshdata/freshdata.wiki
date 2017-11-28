@@ -1,9 +1,9 @@
 Mmmmmm.... Fresh Data...
 
 # Why? What? How?
-Users subscribe to FreshData monitors using http://gimmefreshdata.github.io . Whenever new occurrence data is available for a monitor, subscribers are notified. At time of writing one experimental notification mechanism- twitter- is supported. 
+Users subscribe to FreshData monitors using http://gimmefreshdata.github.io . Whenever new occurrence data is available for a monitor, web services are updated and subscribers are notified. At time of writing one experimental notification mechanism- twitter- is supported. 
 
-Data providers can register data archives with FreshData using http://archive.effechecka.org. Some data archives are imported once, while others are updated periodically. Whenever data is added, FreshData monitors are updated and subscribers are notified.
+Data providers can register data archives with FreshData by adding a source repository to https://github.com/gimmefreshdata. Some data archives are imported once, while others are updated periodically. Whenever data is added, FreshData monitors are updated and subscribers are notified.
 
 Web services are also available listing data records, by provider, which have been sent to a data subscriber, along with metadata about the subscriber's query, and their research interest, if provided. Data providers are thus invited to monitor usage of their data.
 
