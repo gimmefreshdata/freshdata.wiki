@@ -1,4 +1,4 @@
-Mmmmmm.... Fresh Data...
+The FreshData experiment has been brought to a close, but sample datasets, code and documentation are left in this repository for review, posterity, and inspiration.
 
 # Why? What? How?
 Users subscribe to FreshData monitors using http://gimmefreshdata.github.io . Whenever new occurrence data is available for a monitor, web services are updated and subscribers are notified. At time of writing one experimental notification mechanism- twitter- is supported. 
